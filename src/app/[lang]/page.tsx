@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import IssueCard from "@/components/IssueCard";
 import { prisma } from "@/lib/db";
 import SubscribeForm from "@/components/SubscribeForm";
+import IssueContents from "@/components/IssueContents";
+import EditorialBoard from "@/components/EditorialBoard";
 import { getMostRead, getPublishedIssues } from "@/lib/queries";
 import { categoryLabel } from "@/lib/categories";
 import { getSettings } from "@/lib/settings";
@@ -20,12 +22,12 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     ? await prisma.article.findMany({
         where: { issueId: latest.id, status: "PUBLISHED", publishedAt: { lte: new Date() } },
         orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-        take: 5,
-        select: { slug: true, titleBn: true, titleEn: true },
+        select: { slug: true, titleBn: true, titleEn: true, authorBn: true, authorEn: true, section: true, category: true, pageStart: true },
       })
     : [];
 
   const tagline = pick(lang, s.taglineBn, s.taglineEn);
+  const editorial = latest ? pick(lang, latest.editorialBn, latest.editorialEn) || pick(lang, s.editorialBoardBn, s.editorialBoardEn) : "";
   const mostRead = s.showMostRead === "1" ? await getMostRead(5) : [];
 
   return (
@@ -66,20 +68,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               {pick(lang, latest.summaryBn, latest.summaryEn) && (
                 <p className="text-muted">{pick(lang, latest.summaryBn, latest.summaryEn)}</p>
               )}
-              {latestArticles.length > 0 && (
-                <div>
-                  <div className="mb-1 text-sm font-semibold uppercase tracking-wide text-brand-dark">{d.inThisIssue}</div>
-                  <ul className="flex flex-col gap-1.5">
-                    {latestArticles.map((a) => (
-                      <li key={a.slug}>
-                        <Link href={`/${lang}/issues/${latest.slug}/${a.slug}`} className="btn btn-light btn-sm max-w-full justify-start whitespace-normal text-left">
-                          → {pick(lang, a.titleBn, a.titleEn)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link href={`/${lang}/issues/${latest.slug}`} className="btn btn-primary">
                   {d.viewIssue}
@@ -97,6 +85,12 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               </div>
             </div>
           </div>
+          {(latestArticles.length > 0 || editorial) && (
+            <div className={`grid gap-5 border-t border-line p-4 sm:p-8 ${editorial && latestArticles.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : ""}`}>
+              <IssueContents lang={lang} issueSlug={latest.slug} items={latestArticles} />
+              {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} className="lg:self-start" />}
+            </div>
+          )}
         </section>
       )}
 

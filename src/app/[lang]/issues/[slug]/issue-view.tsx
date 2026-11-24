@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
+import EditorialBoard from "@/components/EditorialBoard";
 import { getPublishedIssue } from "@/lib/queries";
 import { isPreview } from "@/lib/preview";
 import { getSettings } from "@/lib/settings";
@@ -111,14 +112,11 @@ export default async function IssueView({ lang, slug, q: rawQuery = "", cat: raw
             copyLabel={d.copyLink}
             copiedLabel={d.copied}
           />
-          {editorial && (
-            <details className="rounded-lg border border-line bg-brand-soft/60 p-4">
-              <summary className="cursor-pointer font-bold text-brand-dark">{d.editorialBoard}</summary>
-              <p className="mt-2 whitespace-pre-line text-sm text-ink">{editorial}</p>
-            </details>
-          )}
+
         </div>
       </section>
+
+      {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} wide />}
 
       <section id="items" className="scroll-mt-6">
         <div className="mb-4 flex flex-col gap-3 border-b-2 border-brand pb-3 sm:flex-row sm:items-end sm:justify-between">

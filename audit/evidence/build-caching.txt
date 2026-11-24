@@ -7,39 +7,9 @@ npm notice run next build
      ✓ globalNotFound
 
    Creating an optimized production build ...
- ⚠ Compiled with warnings in 1196ms
-
-./node_modules/jose/dist/webapi/lib/deflate.js
-A Node.js API is used (CompressionStream at line: 31) which is not supported in the Edge Runtime.
-Learn more: https://nextjs.org/docs/api-reference/edge-runtime
-
-Import trace for requested module:
-./node_modules/jose/dist/webapi/lib/deflate.js
-./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
-./node_modules/jose/dist/webapi/jwt/decrypt.js
-./node_modules/jose/dist/webapi/index.js
-./src/lib/jwt.ts
-
-./node_modules/jose/dist/webapi/lib/deflate.js
-A Node.js API is used (DecompressionStream at line: 34) which is not supported in the Edge Runtime.
-Learn more: https://nextjs.org/docs/api-reference/edge-runtime
-
-Import trace for requested module:
-./node_modules/jose/dist/webapi/lib/deflate.js
-./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
-./node_modules/jose/dist/webapi/jwt/decrypt.js
-./node_modules/jose/dist/webapi/index.js
-./src/lib/jwt.ts
-
- ✓ Compiled successfully in 10.4s
+ ✓ Compiled successfully in 7.1s
    Skipping linting
    Checking validity of types ...
-
-   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
-   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
-
-   	- include was updated to add '.next-audit/types/**/*.ts'
-
    Collecting page data ...
    Generating static pages (0/7) ...
    Generating static pages (1/7) 
