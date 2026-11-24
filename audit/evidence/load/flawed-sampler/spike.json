@@ -1,0 +1,122 @@
+{
+  "profile": "spike",
+  "base": "http://localhost:3100",
+  "startedAt": "2026-11-24T05:24:12.583Z",
+  "durationSec": 120,
+  "requests": 4332,
+  "rps": 36.1,
+  "latencyMs": {
+    "p50": 7307,
+    "p90": 10644,
+    "p95": 11410,
+    "p99": 13357,
+    "max": 13904
+  },
+  "errorRatePct": 0.46,
+  "errors": {
+    "TypeError": 20
+  },
+  "peakServerMemMb": 789,
+  "thresholds": {
+    "p95Under800ms": false,
+    "errorsUnder1pct": true
+  },
+  "timeline": [
+    {
+      "sec": 10,
+      "vus": 10,
+      "rps": 3.4,
+      "p95": 42,
+      "errPct": 0,
+      "memMb": 172
+    },
+    {
+      "sec": 20,
+      "vus": 500,
+      "rps": 0,
+      "p95": 0,
+      "errPct": 0,
+      "memMb": 563
+    },
+    {
+      "sec": 30,
+      "vus": 500,
+      "rps": 52.1,
+      "p95": 13438,
+      "errPct": 3.84,
+      "memMb": 549
+    },
+    {
+      "sec": 40,
+      "vus": 500,
+      "rps": 52.6,
+      "p95": 11649,
+      "errPct": 3.8,
+      "memMb": 692
+    },
+    {
+      "sec": 50,
+      "vus": 500,
+      "rps": 50,
+      "p95": 8033,
+      "errPct": 0,
+      "memMb": 657
+    },
+    {
+      "sec": 60,
+      "vus": 500,
+      "rps": 52.9,
+      "p95": 8985,
+      "errPct": 0,
+      "memMb": 789
+    },
+    {
+      "sec": 70,
+      "vus": 500,
+      "rps": 101.6,
+      "p95": 7685,
+      "errPct": 0,
+      "memMb": 639
+    },
+    {
+      "sec": 80,
+      "vus": 500,
+      "rps": 100.5,
+      "p95": 7647,
+      "errPct": 0,
+      "memMb": 724
+    },
+    {
+      "sec": 90,
+      "vus": 10,
+      "rps": 110.3,
+      "p95": 8707,
+      "errPct": 0,
+      "memMb": 494
+    },
+    {
+      "sec": 100,
+      "vus": 10,
+      "rps": 64.9,
+      "p95": 8850,
+      "errPct": 0,
+      "memMb": 275
+    },
+    {
+      "sec": 110,
+      "vus": 10,
+      "rps": 7.8,
+      "p95": 69,
+      "errPct": 0,
+      "memMb": 188
+    },
+    {
+      "sec": 120,
+      "vus": 10,
+      "rps": 8.3,
+      "p95": 378,
+      "errPct": 0,
+      "memMb": 201
+    }
+  ]
+}

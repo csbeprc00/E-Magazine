@@ -1,0 +1,55 @@
+# Nginx in front of the BEPRC e-Newsletter (Next.js on 127.0.0.1:3000).
+# Copy to /etc/nginx/sites-available/beprc-newsletter, adjust server_name and certificate paths.
+
+limit_req_zone $binary_remote_addr zone=beprc_login:10m rate=10r/m;   # admin login form posts
+# general per-IP ceiling. Generous on purpose: a whole ministry office can share one NAT address,
+# and one page view loads ~15 files. It only stops a single machine hammering the site.
+limit_req_zone $binary_remote_addr zone=beprc_pages:10m rate=50r/s;
+
+server {
+    listen 443 ssl http2;
+    server_name newsletter.eprc.gov.bd;
+
+    ssl_certificate     /etc/letsencrypt/live/newsletter.eprc.gov.bd/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/newsletter.eprc.gov.bd/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 110M;          # PDF uploads up to 100 MB
+    server_tokens off;
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml application/xml text/xml;
+
+    # REQUIRED: the app reads the visitor's address from X-Real-IP for login lockout and rate limits.
+    # Nginx overwrites this header on every request, so visitors cannot fake it.
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;   # replace (do not append) whatever the client sent
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Host $host;
+    proxy_http_version 1.1;
+
+    location = /api/health { proxy_pass http://127.0.0.1:3000; access_log off; }
+
+    location /admin/login {
+        limit_req zone=beprc_login burst=5 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+    }
+
+    # long-lived static build files
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location / {
+        limit_req zone=beprc_pages burst=200 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_read_timeout 180s;      # quick-create from a large PDF
+    }
+}
+
+server {
+    listen 80;
+    server_name newsletter.eprc.gov.bd;
+    return 301 https://$host$request_uri;
+}

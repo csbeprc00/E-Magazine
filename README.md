@@ -31,7 +31,7 @@ https://newsletter.your-domain.gov.bd/admin                    → admin panel (
 - **Users**: Admin and Editor roles, add users, change role, reset password, disable/enable; everyone can change their own password
 - Editors write and preview drafts; only admins publish, change settings and manage users
 
-Security: passwords hashed with bcrypt, signed http-only session cookie (8 hours), login lockout after 5 failed attempts, uploads checked by file type and content, article HTML cleaned before it reaches the public site, admin pages hidden from search engines, spam trap and rate limit on the subscribe form.
+Security: passwords hashed with bcrypt (12+ characters for new passwords), signed http-only session cookie (8 hours, ended everywhere on logout or password change), login lockout after 5 failed attempts per account and per address, audit log of all admin actions, security headers (CSP, HSTS), uploads checked by file type and content, article HTML cleaned before it reaches the public site, admin pages hidden from search engines, spam trap and rate limit on the subscribe form.
 
 ## E-paper: split a newsletter PDF into items
 
@@ -100,7 +100,7 @@ Edit `.env` (use new values on the server — never reuse the local `AUTH_SECRET
 
 | Variable | What to put |
 |---|---|
-| `DATABASE_URL` | `mysql://beprc:a-strong-password@localhost:3306/beprc_newsletter` |
+| `DATABASE_URL` | `mysql://beprc:a-strong-password@localhost:3307/beprc_newsletter` |
 | `AUTH_SECRET` | a long random string — `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `SITE_URL` | the public address, e.g. `https://newsletter.eprc.gov.bd` (no trailing slash) |
 | `UPLOAD_DIR` | where uploads are stored, e.g. `/var/www/beprc-newsletter-uploads` (keep it outside the code folder) |
@@ -110,7 +110,8 @@ Edit `.env` (use new values on the server — never reuse the local `AUTH_SECRET
 
 ```bash
 npm install
-npm run setup       # creates the tables, then adds the first admin, default settings,
+npm run db:migrate  # creates the tables from prisma/migrations (use this, not db:push, on the server)
+npm run db:seed     # adds the first admin, default settings,
                     # the 3 existing issues and 1 sample article
 ```
 
@@ -135,6 +136,8 @@ pm2 save && pm2 startup                              # restart automatically aft
 
 ### Nginx
 
+A complete, hardened example is in `deploy/nginx.conf.example`, and the full production guide (BCC questions, upgrades, restore) is in `deploy/DEPLOY.md`.
+
 ```nginx
 server {
     listen 443 ssl http2;
@@ -148,7 +151,8 @@ server {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Real-IP $remote_addr;          # REQUIRED: used for login lockout and rate limits
+        proxy_set_header X-Forwarded-For $remote_addr;    # replace, never append, what the visitor sent
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
@@ -164,12 +168,14 @@ server {
 ```bash
 git pull            # or copy the new files
 npm install
-npm run db:push     # applies any database changes
+npm run db:migrate  # applies any new database migrations (never drops data)
 npm run build
 pm2 restart beprc-newsletter
 ```
 
 ### Backups
+
+Use `deploy/backup.sh` (nightly database dump plus uploads snapshot, 30-day retention) from cron, copy the backups off the server, and practise a restore once (see `deploy/DEPLOY.md`).
 
 Back up two things regularly: the MySQL database (`mysqldump beprc_newsletter > backup.sql`) and the `UPLOAD_DIR` folder.
 

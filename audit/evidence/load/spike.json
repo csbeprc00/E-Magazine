@@ -1,0 +1,112 @@
+{
+  "profile": "spike",
+  "base": "http://localhost:3100",
+  "startedAt": "2026-11-24T05:39:46.362Z",
+  "durationSec": 123,
+  "requests": 4304,
+  "rps": 35,
+  "latencyMs": {
+    "p50": 6996,
+    "p90": 9793,
+    "p95": 10232,
+    "p99": 19894,
+    "max": 21054
+  },
+  "errorRatePct": 0,
+  "errors": {},
+  "peakServerMemMb": 764,
+  "thresholds": {
+    "p95Under800ms": false,
+    "errorsUnder1pct": true
+  },
+  "timeline": [
+    {
+      "sec": 10,
+      "vus": 11,
+      "rps": 3.2,
+      "p95": 152,
+      "errPct": 0,
+      "memMb": 153
+    },
+    {
+      "sec": 20,
+      "vus": 500,
+      "rps": 18.4,
+      "p95": 6563,
+      "errPct": 0,
+      "memMb": 555
+    },
+    {
+      "sec": 30,
+      "vus": 500,
+      "rps": 52.7,
+      "p95": 9099,
+      "errPct": 0,
+      "memMb": 588
+    },
+    {
+      "sec": 40,
+      "vus": 500,
+      "rps": 50.3,
+      "p95": 9683,
+      "errPct": 0,
+      "memMb": 627
+    },
+    {
+      "sec": 51,
+      "vus": 500,
+      "rps": 99.7,
+      "p95": 7051,
+      "errPct": 0,
+      "memMb": 759
+    },
+    {
+      "sec": 60,
+      "vus": 500,
+      "rps": 50.1,
+      "p95": 7983,
+      "errPct": 0,
+      "memMb": 703
+    },
+    {
+      "sec": 70,
+      "vus": 500,
+      "rps": 50.4,
+      "p95": 7168,
+      "errPct": 0,
+      "memMb": 764
+    },
+    {
+      "sec": 80,
+      "vus": 480,
+      "rps": 45.1,
+      "p95": 10090,
+      "errPct": 0,
+      "memMb": 666
+    },
+    {
+      "sec": 90,
+      "vus": 10,
+      "rps": 0,
+      "p95": 0,
+      "errPct": 0,
+      "memMb": 715
+    },
+    {
+      "sec": 100,
+      "vus": 10,
+      "rps": 50.3,
+      "p95": 20487,
+      "errPct": 0,
+      "memMb": 322
+    },
+    {
+      "sec": 110,
+      "vus": 10,
+      "rps": 5,
+      "p95": 165,
+      "errPct": 0,
+      "memMb": 294
+    }
+  ]
+}

@@ -3,7 +3,7 @@ npm notice run prisma generate && tsc --noEmit -p . && next build
 Environment variables loaded from .env
 Prisma schema loaded from prisma\schema.prisma
 
-✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 102ms
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 101ms
 
 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
 
@@ -15,7 +15,7 @@ Tip: Interested in query caching in just a few lines of code? Try Accelerate tod
      · serverActions
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 4.6s
+ ✓ Compiled successfully in 4.2s
    Skipping linting
    Checking validity of types ...
    Collecting page data ...

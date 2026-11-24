@@ -13,10 +13,10 @@ exit /b
 echo === Updating BEPRC e-Newsletter  %date% %time%
 set "XM=C:\xampp\mysql\bin"
 if exist "%XM%\mysqladmin.exe" (
-  "%XM%\mysqladmin.exe" -u root ping >nul 2>&1
+  "%XM%\mysqladmin.exe" -u root -P 3307 --protocol=TCP ping >nul 2>&1
   if errorlevel 1 (
     echo Starting MySQL...
-    start "XAMPP MySQL - keep open" /min "%XM%\mysqld.exe" --defaults-file="%XM%\my.ini" --standalone
+    start "XAMPP MySQL - keep open" /min "%XM%\mysqld.exe" --defaults-file="%XM%\my.ini" --port=3307 --standalone
     ping -n 8 127.0.0.1 >nul
   )
 )

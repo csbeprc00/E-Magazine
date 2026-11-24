@@ -51,4 +51,4 @@ no violations
 [31/33] [chromium] › tests\e2e\security.spec.ts:95:3 › Authorization › preview=1 does not reveal drafts to anonymous users
 [32/33] [chromium] › tests\e2e\security.spec.ts:100:3 › Authorization › editor cannot export subscribers or open admin-only pages
 [33/33] [chromium] › tests\e2e\security.spec.ts:106:3 › Authorization › editor cannot reorder a published article
-  33 passed (44.8s)
+  33 passed (55.9s)

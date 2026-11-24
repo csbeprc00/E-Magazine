@@ -1,0 +1,152 @@
+{
+  "profile": "load",
+  "base": "http://localhost:3100",
+  "startedAt": "2026-11-24T05:32:13.963Z",
+  "durationSec": 166,
+  "requests": 6833,
+  "rps": 41.1,
+  "latencyMs": {
+    "p50": 49,
+    "p90": 201,
+    "p95": 323,
+    "p99": 1258,
+    "max": 2445
+  },
+  "errorRatePct": 0,
+  "errors": {},
+  "peakServerMemMb": 600,
+  "thresholds": {
+    "p95Under800ms": true,
+    "errorsUnder1pct": true
+  },
+  "timeline": [
+    {
+      "sec": 10,
+      "vus": 33,
+      "rps": 9.3,
+      "p95": 88,
+      "errPct": 0,
+      "memMb": 176
+    },
+    {
+      "sec": 20,
+      "vus": 67,
+      "rps": 25.6,
+      "p95": 77,
+      "errPct": 0,
+      "memMb": 308
+    },
+    {
+      "sec": 30,
+      "vus": 100,
+      "rps": 42.2,
+      "p95": 446,
+      "errPct": 0,
+      "memMb": 494
+    },
+    {
+      "sec": 40,
+      "vus": 100,
+      "rps": 47,
+      "p95": 571,
+      "errPct": 0,
+      "memMb": 484
+    },
+    {
+      "sec": 50,
+      "vus": 100,
+      "rps": 38.1,
+      "p95": 351,
+      "errPct": 0,
+      "memMb": 501
+    },
+    {
+      "sec": 60,
+      "vus": 100,
+      "rps": 50.7,
+      "p95": 1890,
+      "errPct": 0,
+      "memMb": 497
+    },
+    {
+      "sec": 70,
+      "vus": 100,
+      "rps": 48.3,
+      "p95": 273,
+      "errPct": 0,
+      "memMb": 600
+    },
+    {
+      "sec": 80,
+      "vus": 100,
+      "rps": 46.9,
+      "p95": 138,
+      "errPct": 0,
+      "memMb": 576
+    },
+    {
+      "sec": 90,
+      "vus": 100,
+      "rps": 47,
+      "p95": 352,
+      "errPct": 0,
+      "memMb": 513
+    },
+    {
+      "sec": 100,
+      "vus": 100,
+      "rps": 46.5,
+      "p95": 630,
+      "errPct": 0,
+      "memMb": 498
+    },
+    {
+      "sec": 110,
+      "vus": 100,
+      "rps": 49.1,
+      "p95": 142,
+      "errPct": 0,
+      "memMb": 561
+    },
+    {
+      "sec": 120,
+      "vus": 100,
+      "rps": 49.1,
+      "p95": 203,
+      "errPct": 0,
+      "memMb": 519
+    },
+    {
+      "sec": 130,
+      "vus": 100,
+      "rps": 48.4,
+      "p95": 196,
+      "errPct": 0,
+      "memMb": 564
+    },
+    {
+      "sec": 140,
+      "vus": 100,
+      "rps": 48.7,
+      "p95": 222,
+      "errPct": 0,
+      "memMb": 577
+    },
+    {
+      "sec": 150,
+      "vus": 100,
+      "rps": 47.9,
+      "p95": 174,
+      "errPct": 0,
+      "memMb": 547
+    },
+    {
+      "sec": 160,
+      "vus": 33,
+      "rps": 33.5,
+      "p95": 170,
+      "errPct": 0,
+      "memMb": 523
+    }
+  ]
+}

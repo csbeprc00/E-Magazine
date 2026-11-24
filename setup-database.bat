@@ -24,18 +24,18 @@ if not exist ".env" (
 ) else (
   echo .env already exists - kept as it is
 )
-"%XM%\mysqladmin.exe" -u root ping >nul 2>&1
+"%XM%\mysqladmin.exe" -u root -P 3307 --protocol=TCP ping >nul 2>&1
 if errorlevel 1 (
   echo MySQL is not running - starting it...
-  start "XAMPP MySQL - keep open" /min "%XM%\mysqld.exe" --defaults-file="%XM%\my.ini" --standalone
+  start "XAMPP MySQL - keep open" /min "%XM%\mysqld.exe" --defaults-file="%XM%\my.ini" --port=3307 --standalone
   ping -n 10 127.0.0.1 >nul
 )
-"%XM%\mysqladmin.exe" -u root ping
+"%XM%\mysqladmin.exe" -u root -P 3307 --protocol=TCP ping
 if errorlevel 1 (
   echo ERROR: MySQL is not running. Open the XAMPP Control Panel and click Start next to MySQL, then run this again.
   exit /b 1
 )
-"%XM%\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS beprc_newsletter CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+"%XM%\mysql.exe" -u root -P 3307 --protocol=TCP -e "CREATE DATABASE IF NOT EXISTS beprc_newsletter CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 if errorlevel 1 (
   echo ERROR: could not create the database. If your MySQL root user has a password, put it in the DATABASE_URL line of .env
   exit /b 1
