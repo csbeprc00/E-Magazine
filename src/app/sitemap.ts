@@ -26,8 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({ url: siteUrl(`/${lang}/issues/${issue.slug}`), lastModified: issue.updatedAt, changeFrequency: "monthly", priority: 0.8 });
       for (const a of issue.articles) {
         // an item that exists in one language only is listed once, in that language (no duplicates)
-        const hasBn = Boolean(a.bodyBn?.trim()) || (a.titleBn.trim() !== a.titleEn.trim() && /[\u0980-\u09FF]/.test(a.titleBn));
-        const hasEn = Boolean(a.bodyEn?.trim()) || /[A-Za-z]/.test(a.titleEn);
+        const hasBn = Boolean(a.bodyBn?.trim()) || (a.titleBn.trim() !== (a.titleEn ?? "").trim() && /[\u0980-\u09FF]/.test(a.titleBn));
+        const hasEn = Boolean(a.bodyEn?.trim()) || /[A-Za-z]/.test(a.titleEn ?? "");
         const langs = hasBn && hasEn ? ["bn", "en"] : [hasBn ? "bn" : "en"];
         if (!langs.includes(lang)) continue;
         entries.push({ url: siteUrl(`/${lang}/issues/${issue.slug}/${a.slug}`), lastModified: a.updatedAt, changeFrequency: "monthly", priority: 0.9 });

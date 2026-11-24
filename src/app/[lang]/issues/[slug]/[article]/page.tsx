@@ -33,8 +33,8 @@ function shareImage(found: Found): { url: string; width?: number; height?: numbe
  * Search engines are then pointed to the English page only, so the two don't compete as duplicates.
  */
 function searchLang(lang: "bn" | "en", a: Found["article"]): "bn" | "en" {
-  const hasBangla = Boolean(a.bodyBn?.trim()) || (a.titleBn.trim() !== a.titleEn.trim() && /[\u0980-\u09FF]/.test(a.titleBn));
-  const hasEnglish = Boolean(a.bodyEn?.trim()) || /[A-Za-z]/.test(a.titleEn);
+  const hasBangla = Boolean(a.bodyBn?.trim()) || (a.titleBn.trim() !== (a.titleEn ?? "").trim() && /[\u0980-\u09FF]/.test(a.titleBn));
+  const hasEnglish = Boolean(a.bodyEn?.trim()) || /[A-Za-z]/.test(a.titleEn ?? "");
   if (hasBangla && hasEnglish) return lang;
   return hasBangla ? "bn" : "en";
 }

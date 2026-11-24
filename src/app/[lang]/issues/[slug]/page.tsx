@@ -62,7 +62,7 @@ export default async function IssuePage({ params, searchParams }: { params: Para
   const query = (sp.q || "").trim().slice(0, 100);
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const present = CATEGORIES.filter((c) => issue.articles.some((a) => a.category === c.key));
-  const cat = present.some((c) => c.key === sp.cat) ? sp.cat : null;
+  const cat = present.some((c) => c.key === sp.cat) ? (sp.cat ?? null) : null;
   const items = issue.articles.filter((a) => (!cat || a.category === cat) && (!terms.length || terms.every((w) => searchable(a).includes(w))));
   const href = (key: string | null, keepQuery = true) => {
     const p = new URLSearchParams();
