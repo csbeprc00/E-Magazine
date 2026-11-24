@@ -36,6 +36,15 @@ function refreshPublic() {
   revalidatePath("/", "layout");
 }
 
+/**
+ * Clears the public page cache. Called by the admin's issue page when a background PDF split has just
+ * finished, because the split itself runs outside a request and cannot clear the cache.
+ */
+export async function refreshPublicAction() {
+  await requireAdmin();
+  refreshPublic();
+}
+
 /* ---------------------------------------------------------------- login */
 
 const LOCK_MINUTES = 15;
@@ -197,7 +206,7 @@ export async function saveArticleAction(_: FormState, fd: FormData): Promise<For
     publishedAt: date(fd, "publishedAt") ?? (status === "PUBLISHED" ? existing?.publishedAt ?? new Date() : null),
   };
   if (!isUrlOrUpload(data.coverImage)) return { error: "Image must be an upload or a full https:// link." };
-  if (data.slug === "read") data.slug = "read-article";
+  if (data.slug === "read" || data.slug === "search") data.slug = `${data.slug}-article`; // reserved page names
 
   const clash = await prisma.article.findFirst({ where: { issueId, slug: data.slug, NOT: { id: id || 0 } } });
   if (clash) return { error: `The web address "${data.slug}" is already used by another article in this issue.` };

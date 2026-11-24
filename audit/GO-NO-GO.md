@@ -11,8 +11,9 @@ The application is in much better shape than the baseline: it builds, the confir
 - **There was no audit trail (P1-03).** For a government publisher, nobody could show who published or deleted what.
 - **20 parallel PDF downloads used ~0.7 GB of RAM (P1-04),** on a server documented as having 1 GB.
 - **WCAG AA contrast failed on every public page (P1-07).**
+- **Launch-day capacity:** a 500-reader burst waited 7–20 s; now p95 122 ms with page caching (P1-09).
 
-All five are **fixed and verified**: 17 unit tests and 33 end-to-end tests pass, and the measurements are in `EVIDENCE.md`.
+All six are **fixed and verified**: 17 unit tests and 38 end-to-end tests pass, and the measurements are in `EVIDENCE.md`.
 
 ## Conditions for GO
 
@@ -22,7 +23,7 @@ All five are **fixed and verified**: 17 unit tests and 33 end-to-end tests pass,
 | 2 | Decide how the PDF split runs at BCC. If background work inside the web process is not allowed, or the server has 1 vCPU, move the split into a separate worker (P1-08). | BEPRC approves, dev implements | **Yes**, if BCC restricts it |
 | 3 | Deploy to a **staging** copy at BCC over HTTPS with the hardened Nginx config. Run `npm run test:e2e` against staging (not the load tests), and do a **ZAP baseline or the BCC-mandated scan** against staging. | dev + BCC | **Yes** |
 | 4 | Schedule `deploy/backup.sh`, copy backups off the server, and **perform one full restore drill** on staging. | dev + BCC | **Yes** |
-| 5 | Approve **page caching** (pages reused for up to ~60 s and refreshed immediately when an admin saves) **or** more app processes, so that launch-day bursts don't queue for 7–20 s (P1-09). | BEPRC approves | Strongly recommended. Without it the site works but is slow on announcement days. |
+| 5 | ~~Approve page caching or more processes (P1-09)~~ **Done.** Caching approved and implemented: 500-reader spike p95 122 ms with 0 errors (was 10.2 s). | — | Closed |
 | 6 | Create the production admin with a unique 12+ character password, rotate `AUTH_SECRET`, and remove `ADMIN_PASSWORD` from `.env` after seeding. | dev | **Yes** |
 | 7 | Upload issues 1 and 2's PDFs to the site instead of Google Drive links (P3-05). | content | No |
 | 8 | Set a subscriber data retention period and publish a short privacy note (P2-09). | BEPRC | No (needed soon) |

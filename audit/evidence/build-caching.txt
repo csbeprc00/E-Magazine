@@ -1,0 +1,93 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run next build
+   ▲ Next.js 15.5.29
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+     ✓ globalNotFound
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 1196ms
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (CompressionStream at line: 31) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
+./node_modules/jose/dist/webapi/jwt/decrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (DecompressionStream at line: 34) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
+./node_modules/jose/dist/webapi/jwt/decrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+ ✓ Compiled successfully in 10.4s
+   Skipping linting
+   Checking validity of types ...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-audit/types/**/*.ts'
+
+   Collecting page data ...
+   Generating static pages (0/7) ...
+   Generating static pages (1/7) 
+   Generating static pages (3/7) 
+   Generating static pages (5/7) 
+ ✓ Generating static pages (7/7)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                       Size  First Load JS
+┌ ○ /_not-found                                  175 B         103 kB
+├ ● /[lang]                                    1.51 kB         108 kB
+├ ƒ /[lang]/feed.xml                             154 B         103 kB
+├ ● /[lang]/issues/[slug]                      1.17 kB         107 kB
+├ ● /[lang]/issues/[slug]/[article]            2.05 kB         108 kB
+├ ƒ /[lang]/issues/[slug]/[article]/share.jpg    154 B         103 kB
+├ ● /[lang]/issues/[slug]/read                   172 B         106 kB
+├ ƒ /[lang]/issues/[slug]/search               1.17 kB         107 kB
+├ ● /[lang]/search                               172 B         106 kB
+├ ƒ /admin                                       172 B         106 kB
+├ ƒ /admin/account                             1.27 kB         104 kB
+├ ƒ /admin/articles/[id]                        110 kB         216 kB
+├ ƒ /admin/articles/new                          154 B         103 kB
+├ ƒ /admin/audit                                 154 B         103 kB
+├ ƒ /admin/issues                                172 B         106 kB
+├ ƒ /admin/issues/[id]                           610 B         111 kB
+├ ƒ /admin/issues/new                          1.02 kB         111 kB
+├ ƒ /admin/login                                 872 B         104 kB
+├ ƒ /admin/settings                            3.26 kB         106 kB
+├ ƒ /admin/subscribers                           154 B         103 kB
+├ ƒ /admin/users                               1.35 kB         104 kB
+├ ƒ /api/admin/preview                           154 B         103 kB
+├ ƒ /api/admin/subscribers                       154 B         103 kB
+├ ƒ /api/admin/upload                            154 B         103 kB
+├ ƒ /api/health                                  154 B         103 kB
+├ ƒ /api/views                                   154 B         103 kB
+├ ƒ /robots.txt                                  154 B         103 kB
+├ ƒ /sitemap.xml                                 154 B         103 kB
+└ ƒ /uploads/[...path]                           154 B         103 kB
++ First Load JS shared by all                   103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js             46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js        54.2 kB
+  └ other shared chunks (total)                1.99 kB
+
+
+ƒ Middleware                                   39.3 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

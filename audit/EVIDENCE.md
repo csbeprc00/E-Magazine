@@ -60,7 +60,7 @@ Not tested, so these remain risks: a DAST crawler/fuzzer (ZAP), TLS configuratio
 | Suite | Command | Result (final run) |
 |---|---|---|
 | Unit (Vitest), 17 tests: IP parsing, rate limiter, Range parser, SSRF guard, contrast, sanitiser, helpers | `npm test` | **17 / 17 pass** (`evidence/vitest-final.txt`) |
-| End-to-end (Playwright): public, admin, security, accessibility | `npm run test:e2e` (server running) | **33 / 33 pass** (`evidence/playwright-after-fixes.txt`). The baseline run had **15 failures** (`evidence/playwright-baseline.txt`); 4 of them were bugs in my first draft of the tests, fixed and re-run before counting. |
+| End-to-end (Playwright): public, admin, security, accessibility, caching | `npm run test:e2e` (server running) | **38 / 38 pass** (`evidence/playwright-caching.txt`); before caching 33 / 33 (`evidence/playwright-after-fixes.txt`). The baseline run had **15 failures** (`evidence/playwright-baseline.txt`); 4 of them were bugs in my first draft of the tests, fixed and re-run before counting. |
 
 ## 6. UI/UX, accessibility and responsiveness
 
@@ -85,17 +85,26 @@ Each virtual user opens a random public page (60% articles, 15% issues, 15% home
 
 > **Measurement correction.** The first runs (kept in `evidence/load/flawed-sampler/`) sampled server memory with a *synchronous* PowerShell call. That froze the generator for about 1 s every 10 s, added the freeze to in-flight requests' measured latency, and made its 10-second windows drift from real time (which overstated throughput). I found this while reviewing the endurance run, fixed the script (async sampling, wall-clock schedule and windows), and **re-ran every profile**. Only the corrected runs below count.
 
-| Profile (corrected script) | Requests | Throughput | p50 | p95 | p99 | Errors | Peak server memory | Target (p95 < 800 ms, < 1% errors) |
+| Profile (corrected script, **before page caching**) | Requests | Throughput | p50 | p95 | p99 | Errors | Peak server memory | Target (p95 < 800 ms, < 1% errors) |
 |---|---|---|---|---|---|---|---|---|
 | Load: 100 users for 2 min | 6,833 | ~48/s at 100 users | 49 ms | **323 ms** | 1,258 ms | **0%** | 600 MB | **Met** (one 10-s window reached p95 1.9 s) |
 | Stress: 50 → 400 users | 11,696 | saturates at **~50–60/s** | 2,256 ms | 8,081 ms | 9,583 ms | **0%** | 642 MB | Not met above ~120–150 users (expected for a stress test) |
 | Spike: 10 → 500 users in 10 s | 4,304 | ~50/s | 6,996 ms | 10,232 ms | 19,894 ms | **0%** | 764 MB | Not met. No errors; recovered to p95 165 ms within ~20 s. |
-| Endurance: 30 users × 30 min | see §8a | | | | | | | |
+| Endurance: 30 users × 30 min | 26429 | ~14/s | 21 ms | 87 ms | 835 ms | **0%** | 527 MB | **Met** (see §8a) |
 
 Also observed in the superseded stress run: **818 HTTP 500s**. Their cause was MariaDB's on-disk temporary tables filling the test PC's full C: drive. That led to finding P2-02 (fixed); afterwards there were 0 errors.
 
-**Conclusion.** One Node process on this PC serves about 50–60 page renders a second. 100 simultaneous readers create about 48 a second, so the target is met but with **almost no headroom**. A launch-day burst (hundreds of readers arriving together from a Facebook post) queues for 7–20 s; it does not fail, but it is slow. Page caching (each rendered page reused for up to ~60 s) or several app processes would raise capacity many times over. Both are architecture changes awaiting approval (P1-09). Production hardware at BCC will differ, so re-measure there (on a staging copy, never the live site).
+**Conclusion before caching.** One Node process on this PC rendered about 50–60 pages a second. 100 readers (~48/s) met the target with almost no headroom, and a 500-reader burst queued for 7–20 s.
 
-### 8a. Endurance
+### 8b. After page caching (approved 2026-11-24; pages cached for 1 hour, cleared on every admin save)
 
-(filled in when the 30-minute run finishes)
+| Profile | Requests | Throughput | p50 | p95 | p99 | Errors | Peak server memory | Target |
+|---|---|---|---|---|---|---|---|---|
+| Load: 100 users | 7138 | 42.7/s avg | 6 ms | **25 ms** | 37 ms | **0%** | 517 MB | **Met** |
+| Stress: 50 → 400 users | 27112 | 99.4/s avg | 7 ms | **32 ms** | 70 ms | **0%** | 566 MB | **Met** |
+| Spike: 10 → 500 users in 10 s | 17597 | 143.5/s avg | 16 ms | **122 ms** | 746 ms | **0%** | 605 MB | **Met** |
+
+p95 at 400 users went from 8,081 ms to 32 ms, and in the 500-user spike from 10,232 ms to 122 ms. The server now delivers far more pages per second than the test PC can generate requests, so the real ceiling on BCC hardware is likely higher than measured here. Search and the issue page's search/filter view are still built per request (about 5% of traffic in the test mix).
+
+**0%** | 566 MB | **Met** |
+| Spike: 10 → 500 users in 10 s | 17597 | 143.5/s avg | 16 ms | **122 ms** | 746 ms | **0%** | 605 MB | **Met** |

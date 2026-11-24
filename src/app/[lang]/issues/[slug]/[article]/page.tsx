@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
+import ViewPing from "@/components/ViewPing";
 import ArticleTools from "@/components/ArticleTools";
 import ItemTabs from "@/components/ItemTabs";
 import { isPreview } from "@/lib/preview";
 import { categoryLabel } from "@/lib/categories";
-import { prisma } from "@/lib/db";
 import { getPublishedArticle } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { formatDate, isLang, num, pick, t } from "@/lib/i18n";
@@ -16,8 +15,10 @@ import { pageImageUrl, pageRange, readingMinutes, shareImageUrl, siteUrl, stripH
 
 type Params = Promise<{ lang: string; slug: string; article: string }>;
 
-const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|curl|wget|python|headless|lighthouse|k6\/|axios|node-fetch|undici/i;
-type SP = Promise<{ preview?: string }>;
+// Cached for up to 1 hour and refreshed at once whenever an admin saves (see [lang]/layout.tsx).
+export async function generateStaticParams() {
+  return []; // rendered on first visit, then served from the cache
+}
 
 type Found = NonNullable<Awaited<ReturnType<typeof getPublishedArticle>>>;
 
@@ -114,20 +115,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function ArticlePage({ params, searchParams }: { params: Params; searchParams: SP }) {
+export default async function ArticlePage({ params }: { params: Params }) {
   const { lang, slug, article } = await params;
   if (!isLang(lang)) notFound();
-  const preview = await isPreview(searchParams);
+  const preview = await isPreview();
   const found = await getPublishedArticle(slug, article, preview);
   if (!found) notFound();
   const { issue, article: a, prev, next } = found;
   const d = t(lang);
   const s = await getSettings();
-  const q = preview ? "?preview=1" : "";
+  const q = "";
 
-  // simple view counter (does not block the page; previews, search-engine bots and link-preview fetchers are not counted)
-  const ua = (await headers()).get("user-agent") || "";
-  if (!preview && ua && !BOT_UA.test(ua)) prisma.article.update({ where: { id: a.id }, data: { views: { increment: 1 } } }).catch(() => {});
 
   const title = pick(lang, a.titleBn, a.titleEn);
   const authors = parseAuthors(pick(lang, a.authorBn, a.authorEn));
@@ -202,6 +200,7 @@ export default async function ArticlePage({ params, searchParams }: { params: Pa
 
   return (
     <article className="mx-auto max-w-4xl">
+      {!preview && <ViewPing id={a.id} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
 

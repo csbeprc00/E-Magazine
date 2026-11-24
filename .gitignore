@@ -14,3 +14,4 @@ update-log.txt
 /test-results
 /playwright-report
 /audit/evidence/raw
+/.next-audit

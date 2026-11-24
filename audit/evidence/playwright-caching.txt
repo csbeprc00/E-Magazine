@@ -1,0 +1,59 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run playwright test --reporter=line
+
+Running 38 tests using 1 worker
+
+[1/38] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px
+
+--- 360px ---
+no violations
+
+[2/38] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px
+
+--- 768px ---
+no violations
+
+[3/38] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px
+
+--- 1280px ---
+no violations
+
+[4/38] [chromium] › tests\e2e\admin.spec.ts:33:1 › admin can open an article for editing
+[5/38] [chromium] › tests\e2e\admin.spec.ts:49:1 › malicious article HTML is cleaned before it is stored
+[6/38] [chromium] › tests\e2e\admin.spec.ts:59:1 › an editor cannot publish by forging the status field
+[7/38] [chromium] › tests\e2e\admin.spec.ts:83:1 › admin actions are recorded in the audit log
+[8/38] [chromium] › tests\e2e\admin.spec.ts:91:1 › new passwords must be at least 12 characters
+[9/38] [chromium] › tests\e2e\caching.spec.ts:17:1 › public pages are served from the cache
+[10/38] [chromium] › tests\e2e\caching.spec.ts:28:1 › issue search and section filter still work (uncached twin)
+[11/38] [chromium] › tests\e2e\caching.spec.ts:39:1 › no Content-Security-Policy violations (fonts, scripts, frames load)
+[12/38] [chromium] › tests\e2e\caching.spec.ts:56:1 › an admin's change shows on the cached public page immediately
+[13/38] [chromium] › tests\e2e\caching.spec.ts:95:1 › anonymous visitors cannot switch on preview
+[14/38] [chromium] › tests\e2e\caching.spec.ts:100:1 › view counting endpoint accepts readers and ignores junk
+[15/38] [chromium] › tests\e2e\public.spec.ts:19:1 › root redirects to Bangla home
+[16/38] [chromium] › tests\e2e\public.spec.ts:26:3 › bn: home -> issue -> article -> reader
+[17/38] [chromium] › tests\e2e\public.spec.ts:26:3 › en: home -> issue -> article -> reader
+[18/38] [chromium] › tests\e2e\public.spec.ts:43:1 › language switch goes to the other language
+[19/38] [chromium] › tests\e2e\public.spec.ts:49:1 › search returns results and handles odd input safely
+[20/38] [chromium] › tests\e2e\public.spec.ts:59:1 › unknown pages return 404
+[21/38] [chromium] › tests\e2e\public.spec.ts:65:1 › feeds, sitemap and robots are valid
+[22/38] [chromium] › tests\e2e\public.spec.ts:73:1 › share image renders for an article
+[23/38] [chromium] › tests\e2e\public.spec.ts:81:1 › Bangla page of an English-only article marks the text as English
+[24/38] [chromium] › tests\e2e\public.spec.ts:90:1 › subscribe form shows consent text and works
+[25/38] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /bn
+[26/38] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /admin/login
+[27/38] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /uploads/2026/10/c203c7c1-75cb-4b1c-abab-16424ca5118d.pdf
+[28/38] [chromium] › tests\e2e\security.spec.ts:22:3 › Uploads › PDF download supports byte ranges (resumable, low memory)
+[29/38] [chromium] › tests\e2e\security.spec.ts:28:3 › Uploads › path traversal is blocked
+[30/38] [chromium] › tests\e2e\security.spec.ts:33:3 › Uploads › upload API refuses anonymous users
+[31/38] [chromium] › tests\e2e\security.spec.ts:37:3 › Uploads › HTML disguised as an image is rejected
+[32/38] [chromium] › tests\e2e\security.spec.ts:47:3 › Authentication › login lockout cannot be bypassed by changing X-Forwarded-For
+[33/38] [chromium] › tests\e2e\security.spec.ts:61:3 › Authentication › a stolen session cookie stops working after logout
+[34/38] [chromium] › tests\e2e\security.spec.ts:76:3 › Authentication › login does not redirect to other sites
+[35/38] [chromium] › tests\e2e\security.spec.ts:88:3 › Authorization › anonymous users cannot reach admin pages or data
+[36/38] [chromium] › tests\e2e\security.spec.ts:95:3 › Authorization › preview=1 does not reveal drafts to anonymous users
+[37/38] [chromium] › tests\e2e\security.spec.ts:100:3 › Authorization › editor cannot export subscribers or open admin-only pages
+[38/38] [chromium] › tests\e2e\security.spec.ts:106:3 › Authorization › editor cannot reorder a published article
+  38 passed (1.3m)

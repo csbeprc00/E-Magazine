@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { bulkStatusAction, deleteIssueAction, moveArticleAction, startSplitAction } from "@/app/admin/actions";
 import AutoRefresh from "@/components/admin/AutoRefresh";
+import RefreshPublicOnce from "@/components/admin/RefreshPublicOnce";
 import { isSplitRunning } from "@/lib/newsletter/job";
 import IssueForm from "@/components/admin/IssueForm";
 import SubmitButton from "@/components/admin/SubmitButton";
@@ -26,6 +27,8 @@ export default async function EditIssuePage({ params, searchParams }: Props) {
   const isAdmin = user.role === "ADMIN";
   const splitting = issue.splitStatus === "running" && isSplitRunning(issue.id, issue);
   const autoCount = issue.articles.filter((a) => a.source === "auto").length;
+  // a split that finished in the last 30 minutes: clear the public cache once so its items show at once
+  const justSplit = isAdmin && issue.splitStatus === "done" && issue.splitAt && Date.now() - issue.splitAt.getTime() < 30 * 60 * 1000;
 
   return (
     <div className="space-y-6">
@@ -35,8 +38,8 @@ export default async function EditIssuePage({ params, searchParams }: Props) {
           Vol {issue.volume} · Issue {issue.number} <StatusBadge status={issue.status} />
         </h1>
         <div className="flex flex-wrap gap-2">
-          <a href={`/bn/issues/${issue.slug}?preview=1`} target="_blank" className={btnSecondary}>Preview বাংলা ↗</a>
-          <a href={`/en/issues/${issue.slug}?preview=1`} target="_blank" className={btnSecondary}>Preview English ↗</a>
+          <a href={`/api/admin/preview?path=/bn/issues/${issue.slug}`} target="_blank" className={btnSecondary}>Preview বাংলা ↗</a>
+          <a href={`/api/admin/preview?path=/en/issues/${issue.slug}`} target="_blank" className={btnSecondary}>Preview English ↗</a>
         </div>
       </div>
       {deleted && <Notice>Article deleted.</Notice>}
@@ -46,6 +49,7 @@ export default async function EditIssuePage({ params, searchParams }: Props) {
 
       {isAdmin && (
         <div id="split" className="scroll-mt-4">
+          {justSplit && <RefreshPublicOnce stamp={`${issue.id}-${issue.splitAt!.getTime()}`} />}
           {splitting ? (
             <Card title="Preparing this issue from the PDF">
               <AutoRefresh seconds={3} />
@@ -70,8 +74,8 @@ export default async function EditIssuePage({ params, searchParams }: Props) {
                       : "It is saved as a draft. Check the details and items, then set the status to Published and click Publish all."}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <a href={`/bn/issues/${issue.slug}${issue.status === "PUBLISHED" ? "" : "?preview=1"}`} target="_blank" className={btnSecondary}>Open বাংলা ↗</a>
-                    <a href={`/en/issues/${issue.slug}${issue.status === "PUBLISHED" ? "" : "?preview=1"}`} target="_blank" className={btnSecondary}>Open English ↗</a>
+                    <a href={`${issue.status === "PUBLISHED" ? "" : "/api/admin/preview?path="}/bn/issues/${issue.slug}`} target="_blank" className={btnSecondary}>Open বাংলা ↗</a>
+                    <a href={`${issue.status === "PUBLISHED" ? "" : "/api/admin/preview?path="}/en/issues/${issue.slug}`} target="_blank" className={btnSecondary}>Open English ↗</a>
                   </div>
                 </div>
               )}

@@ -9,13 +9,16 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/bn", req.url));
   }
 
-  // public pages: tell the root layout which language the page is in (for <html lang>)
-  const langMatch = pathname.match(/^\/(bn|en)(\/|$)/);
-  if (langMatch) {
-    const headers = new Headers(req.headers);
-    headers.set("x-page-lang", langMatch[1]);
-    return NextResponse.next({ request: { headers } });
+  // Public pages are cached (see src/app/[lang]/layout.tsx). An issue page with a search (?q=) or
+  // section filter (?cat=) is answered by its never-cached twin at .../search; the address in the
+  // browser stays the same.
+  const issueMatch = pathname.match(/^\/(bn|en)\/issues\/([^/]+)\/?$/);
+  if (issueMatch && (req.nextUrl.searchParams.has("q") || req.nextUrl.searchParams.has("cat"))) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${issueMatch[1]}/issues/${issueMatch[2]}/search`;
+    return NextResponse.rewrite(url);
   }
+  if (/^\/(bn|en)(\/|$)/.test(pathname)) return NextResponse.next();
 
   const isAdminArea = pathname.startsWith("/admin") || pathname.startsWith("/api/admin");
   if (!isAdminArea || pathname === "/admin/login") return NextResponse.next();

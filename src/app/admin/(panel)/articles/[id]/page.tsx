@@ -28,10 +28,10 @@ export default async function EditArticlePage({ params, searchParams }: Props) {
           Edit item <StatusBadge status={article.status} />
         </h1>
         <div className="flex flex-wrap gap-2">
-          <a href={`/bn/issues/${article.issue.slug}/${article.slug}${live ? "" : "?preview=1"}`} target="_blank" className={btnSecondary}>
+          <a href={`${live ? "" : "/api/admin/preview?path="}/bn/issues/${article.issue.slug}/${article.slug}`} target="_blank" className={btnSecondary}>
             {live ? "View" : "Preview"} বাংলা ↗
           </a>
-          <a href={`/en/issues/${article.issue.slug}/${article.slug}${live ? "" : "?preview=1"}`} target="_blank" className={btnSecondary}>
+          <a href={`${live ? "" : "/api/admin/preview?path="}/en/issues/${article.issue.slug}/${article.slug}`} target="_blank" className={btnSecondary}>
             {live ? "View" : "Preview"} English ↗
           </a>
         </div>

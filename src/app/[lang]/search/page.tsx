@@ -11,6 +11,9 @@ type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ q?: st
 
 export const metadata: Metadata = { robots: { index: false } };
 
+// results depend on the query, so this page is never cached
+export const dynamic = "force-dynamic";
+
 export default async function SearchPage({ params, searchParams }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();

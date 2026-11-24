@@ -42,6 +42,8 @@ test("admin can open an article for editing", async ({ page }) => {
     status: await page.locator('select[name="status"]').inputValue(),
   };
   expect(original.body.length).toBeGreaterThan(0);
+  // refuse to run on dirty test data (an earlier interrupted run must not be "restored" to a draft)
+  expect(original.status, "test article must start PUBLISHED").toBe("PUBLISHED");
 });
 
 test("malicious article HTML is cleaned before it is stored", async ({ page }) => {
@@ -66,12 +68,16 @@ test("an editor cannot publish by forging the status field", async ({ page }) =>
   await expect(page.locator('select[name="status"]')).toHaveValue("DRAFT");
 });
 
-test("admin restores the article", async ({ page }) => {
+// Always put the article back, even when a test above failed (serial tests stop at the first failure).
+test.afterAll(async ({ browser }) => {
+  if (!articleUrl) return;
+  const page = await browser.newPage();
   await login(page, ADMIN);
   await page.goto(articleUrl);
-  await forge(page, { bodyBn: "", status: original.status });
+  await forge(page, { bodyBn: "", status: "PUBLISHED" });
   await save(page);
-  await expect(page.locator('select[name="status"]')).toHaveValue(original.status);
+  await expect(page.locator('select[name="status"]')).toHaveValue("PUBLISHED");
+  await page.close();
 });
 
 test("admin actions are recorded in the audit log", async ({ page }) => {

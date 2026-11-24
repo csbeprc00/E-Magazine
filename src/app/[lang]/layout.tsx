@@ -1,4 +1,6 @@
+import "../globals.css";
 import Link from "next/link";
+import { draftMode } from "next/headers";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,10 +8,19 @@ import LangSwitch from "@/components/LangSwitch";
 import BackToTop from "@/components/BackToTop";
 import { DEFAULT_LOGO, getSettings, safeColor } from "@/lib/settings";
 import { isLang, pick, t, type Lang } from "@/lib/i18n";
+import { siteUrl } from "@/lib/utils";
 import { ensureContrast } from "@/lib/contrast";
 
-// Pages read from the database on every request, so new content shows immediately.
-export const dynamic = "force-dynamic";
+// Public pages are cached: each page is rendered once and reused for up to 1 hour (content changes
+// about 3 times a year). Every save in the admin panel clears the cache at once (revalidatePath in
+// admin/actions.ts), so edits and publishing show immediately; only the "Most read" list and issues
+// scheduled for a future time can lag by up to an hour. If the database is briefly unavailable,
+// readers keep getting the last good copy. Admins previewing drafts (draft mode) always get a fresh render.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return []; // pages are rendered on first visit, not at build time (the build needs no database)
+}
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
@@ -19,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const s = await getSettings();
   const title = pick(lang, s.siteTitleBn, s.siteTitleEn);
   return {
+    metadataBase: new URL(siteUrl()),
     title: { default: title, template: `%s | ${title}` },
     description: pick(lang, s.taglineBn, s.taglineEn) || undefined,
     icons: { icon: s.logoUrl || DEFAULT_LOGO },
@@ -60,8 +72,23 @@ export default async function PublicLayout({ children, params }: Props) {
   const address = pick(lang, s.addressBn, s.addressEn);
   const logo = s.logoUrl || DEFAULT_LOGO;
 
+  const preview = (await draftMode()).isEnabled;
+
   return (
-    <div lang={lang} style={themeVars} className="flex min-h-screen flex-col">
+    <html lang={lang}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" />
+      </head>
+      <body className="min-h-screen antialiased">
+    <div style={themeVars} className="flex min-h-screen flex-col">
+      {preview && (
+        <div className="no-print bg-amber-100 px-4 py-2 text-center text-sm font-semibold text-amber-900">
+          Preview mode: drafts are visible to you only.{" "}
+          <a href={`/api/admin/preview?exit=1&path=/${lang}`} className="underline">Exit preview</a>
+        </div>
+      )}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         Skip to content
       </a>
@@ -134,5 +161,7 @@ export default async function PublicLayout({ children, params }: Props) {
       </footer>
       <BackToTop label={d.backToTop} />
     </div>
+      </body>
+    </html>
   );
 }

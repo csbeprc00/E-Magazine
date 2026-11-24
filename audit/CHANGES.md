@@ -18,6 +18,18 @@ All changes are on branch `audit/production-readiness` (baseline commit `a95e769
 | **New admin pages:** Audit log (admins only). **New endpoint:** `/api/health`. | — |
 | **`npm run build` type-checks first.** | Builds fail on type errors instead of shipping them. |
 
+### Page caching (approved 2026-11-24)
+
+| Change | Side effect / what to do |
+|---|---|
+| **Public pages are cached for 1 hour**, and every admin save clears the cache. | Publishing, re-uploading, editing and Settings changes show immediately. The "Most read" list and issues scheduled for a future time can lag by up to an hour. If the database is briefly down, readers keep getting the last good copy. |
+| **The admin Preview buttons use draft mode** (`/api/admin/preview`). | Clicking Preview turns preview on **for that browser only**; a yellow bar with **Exit preview** appears on the public site. Old `?preview=1` links no longer show drafts. |
+| **A finished PDF split clears the cache** when the admin's issue page shows it as done. | If the admin closes that page before the split ends, the new items appear within the hour (or press **Publish all**, which also clears the cache). |
+| **Views are counted by the reader's browser** (`/api/views`). | Readers with JavaScript turned off are not counted. |
+| **Issue search/filter (`?q=`, `?cat=`)** is answered by an uncached copy of the issue page (internal address `.../search`). | Article slugs `search` and `read` are reserved (renamed automatically). |
+| **The public site and the admin panel have separate root layouts**; there is a global 404 page. | `<html lang>` is `bn` or `en` without reading request headers. |
+| `NEXT_DIST_DIR` (optional) sets the build folder. | Lets a test build run beside `npm run dev`. |
+
 ## Files
 
 **New:**

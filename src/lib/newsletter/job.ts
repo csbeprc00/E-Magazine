@@ -154,7 +154,7 @@ export async function runSplit(issueId: number, opts: Options): Promise<void> {
     const status_ = opts.publish ? "PUBLISHED" : "DRAFT";
     for (const [i, item] of result.items.entries()) {
       let slug = slugify(item.title, `item-${i + 1}`);
-      if (slug === "read") slug = "read-item";
+      if (slug === "read" || slug === "search") slug = `${slug}-item`; // reserved page names
       let n = 2;
       while (used.has(slug)) slug = `${slugify(item.title, "item")}-${n++}`;
       used.add(slug);

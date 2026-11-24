@@ -19,15 +19,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+// Cached for up to 1 hour and refreshed at once whenever an admin saves (see [lang]/layout.tsx).
+export async function generateStaticParams() {
+  return [];
+}
+
 // Online reader: every page of the issue as an image (e-paper style), or the PDF when page images are not made yet.
-export default async function ReaderPage({ params, searchParams }: { params: Params; searchParams: Promise<{ preview?: string }> }) {
+export default async function ReaderPage({ params }: { params: Params }) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  const preview = await isPreview(searchParams);
+  const preview = await isPreview();
   const issue = await getPublishedIssue(slug, preview);
   if (!issue || (!issue.pdfUrl && !issue.pagesRendered)) notFound();
   const d = t(lang);
-  const q = preview ? "?preview=1" : "";
+  const q = "";
   const pages = Array.from({ length: issue.pagesRendered }, (_, i) => i + 1);
   const itemAt = new Map<number, (typeof issue.articles)[number]>();
   for (const a of issue.articles) if (a.pageStart && !itemAt.has(a.pageStart)) itemAt.set(a.pageStart, a);
