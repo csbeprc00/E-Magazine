@@ -1,0 +1,48 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run next build
+   ▲ Next.js 15.5.28
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 1247ms
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (CompressionStream at line: 31) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
+./node_modules/jose/dist/webapi/jwt/decrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (DecompressionStream at line: 34) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_decrypt.js
+./node_modules/jose/dist/webapi/jwt/decrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+ ✓ Compiled successfully in 11.2s
+   Skipping linting
+   Checking validity of types ...
+Failed to compile.
+
+./src/app/[lang]/issues/[slug]/[article]/page.tsx:36:72
+Type error: 'a.titleEn' is possibly 'null'.
+
+[0m [90m 34 |[39m [90m */[39m
+ [90m 35 |[39m [36mfunction[39m searchLang(lang[33m:[39m [32m"bn"[39m [33m|[39m [32m"en"[39m[33m,[39m a[33m:[39m [33mFound[39m[[32m"article"[39m])[33m:[39m [32m"bn"[39m [33m|[39m [32m"en"[39m {
+[31m[1m>[22m[39m[90m 36 |[39m   [36mconst[39m hasBangla [33m=[39m [33mBoolean[39m(a[33m.[39mbodyBn[33m?[39m[33m.[39mtrim()) [33m||[39m (a[33m.[39mtitleBn[33m.[39mtrim() [33m!==[39m a[33m.[39mtitleEn[33m.[39mtrim() [33m&&[39m [35m/[\u0980-\u09FF]/[39m[33m.[39mtest(a[33m.[39mtitleBn))[33m;[39m
+ [90m    |[39m                                                                        [31m[1m^[22m[39m
+ [90m 37 |[39m   [36mconst[39m hasEnglish [33m=[39m [33mBoolean[39m(a[33m.[39mbodyEn[33m?[39m[33m.[39mtrim()) [33m||[39m [35m/[A-Za-z]/[39m[33m.[39mtest(a[33m.[39mtitleEn)[33m;[39m
+ [90m 38 |[39m   [36mif[39m (hasBangla [33m&&[39m hasEnglish) [36mreturn[39m lang[33m;[39m
+ [90m 39 |[39m   [36mreturn[39m hasBangla [33m?[39m [32m"bn"[39m [33m:[39m [32m"en"[39m[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

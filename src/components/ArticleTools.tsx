@@ -32,10 +32,10 @@ export default function ArticleTools({ printLabel, sizeLabel }: { printLabel: st
   return (
     <div className="no-print flex items-center gap-2">
       <span className="text-sm text-muted">{sizeLabel}:</span>
-      <button type="button" className={btn} onClick={() => setSize((s) => Math.max(0, s - 1))} disabled={size === 0} aria-label={`${sizeLabel} −`}>
+      <button type="button" className={btn} onClick={() => setSize((s) => Math.max(0, s - 1))} disabled={size === 0} aria-label={`A− (${sizeLabel} −)`}>
         A−
       </button>
-      <button type="button" className={btn} onClick={() => setSize((s) => Math.min(SIZES.length - 1, s + 1))} disabled={size === SIZES.length - 1} aria-label={`${sizeLabel} +`}>
+      <button type="button" className={btn} onClick={() => setSize((s) => Math.min(SIZES.length - 1, s + 1))} disabled={size === SIZES.length - 1} aria-label={`A+ (${sizeLabel} +)`}>
         A+
       </button>
       <button type="button" className={btn} onClick={() => window.print()}>

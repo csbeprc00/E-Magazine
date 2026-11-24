@@ -18,6 +18,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           { href: "/admin/subscribers", label: "Subscribers", icon: "✉" },
           { href: "/admin/settings", label: "Settings", icon: "⚙" },
           { href: "/admin/users", label: "Users", icon: "👥" },
+          { href: "/admin/audit", label: "Audit log", icon: "📜" },
         ]
       : []),
     { href: "/admin/account", label: "My account", icon: "🔑" },
@@ -55,7 +56,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <button className="rounded-md border px-3 py-1 text-xs">Log out</button>
           </form>
         </div>
-        <div className="mx-auto max-w-5xl p-4 sm:p-6">{children}</div>
+        <main id="main" className="mx-auto max-w-5xl p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );

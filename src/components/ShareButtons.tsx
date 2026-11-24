@@ -61,12 +61,12 @@ export default function ShareButtons({ url, title, author, text, label, copyLabe
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${label} — ${l.name}`}
           title={l.name}
           className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:opacity-90"
           style={{ background: l.bg }}
         >
-          {l.icon}
+          <span aria-hidden="true">{l.icon}</span>
+          <span className="sr-only">{`${label} — ${l.name}`}</span>
         </a>
       ))}
       <button type="button" onClick={copy} className="btn btn-light btn-sm">

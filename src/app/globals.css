@@ -199,13 +199,14 @@ body {
   border-color: var(--brand);
   color: var(--brand-dark);
 }
+/* a slightly darker tint (not lighter) keeps white text readable on any brand colour */
 .btn-ghost-white {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.16);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.45);
 }
 .btn-ghost-white:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.28);
 }
 .btn-sm {
   padding: 0.3rem 0.7rem;

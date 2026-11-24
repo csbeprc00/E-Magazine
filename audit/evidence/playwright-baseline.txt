@@ -1,0 +1,609 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run playwright test --reporter=line
+
+Running 32 tests using 1 worker
+
+[1/32] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px
+
+--- 360px ---
+/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03/read horizontal overflow 296px
+/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+  1) [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px ──────
+
+    Error: /bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+    /en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03/read horizontal overflow 296px
+    /en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   "/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label=\"Share this issue — LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label=\"Share this article — LinkedIn\"][title=\"LinkedIn\"]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\\:-translate-y-0\\.5[title=\"LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03/read horizontal overflow 296px",
+    +   "/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button",
+    + ]
+
+      30 |     }
+      31 |     console.log(`\n--- ${w}px ---\n` + (report.join("\n") || "no violations"));
+    > 32 |     expect(report, report.join("\n")).toEqual([]);
+         |                                       ^
+      33 |   });
+      34 | }
+      35 |
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\a11y.spec.ts:32:39
+
+    Error Context: test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-360px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-360px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-360px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/32] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px
+
+--- 768px ---
+/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+  2) [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px ──────
+
+    Error: /bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+    /en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label=\"Share this issue — LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label=\"Share this article — LinkedIn\"][title=\"LinkedIn\"]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\\:-translate-y-0\\.5[title=\"LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button",
+    + ]
+
+      30 |     }
+      31 |     console.log(`\n--- ${w}px ---\n` + (report.join("\n") || "no violations"));
+    > 32 |     expect(report, report.join("\n")).toEqual([]);
+         |                                       ^
+      33 |   });
+      34 | }
+      35 |
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\a11y.spec.ts:32:39
+
+    Error Context: test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-768px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-768px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-768px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/32] [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px
+[chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px
+
+--- 1280px ---
+/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+  3) [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px ─────
+
+    Error: /bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label="Share this issue — LinkedIn"]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label="Share this article — LinkedIn"][title="LinkedIn"]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\:-translate-y-0\.5[title="LinkedIn"]
+    /en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\[11px\]
+    /admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "/bn [serious] color-contrast: 14 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en [serious] color-contrast: 16 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] color-contrast: 26 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03 [serious] label-content-name-mismatch: 2 element(s) - Elements must have their visible text as part of their accessible name :: a[aria-label=\"Share this issue — LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 6 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9[aria-label=\"Share this article — LinkedIn\"][title=\"LinkedIn\"]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] color-contrast: 10 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/bn/issues/volume-01-issue-03/a-design-standard-for-energy-efficient-easybikes [serious] label-content-name-mismatch: 4 element(s) - Elements must have their visible text as part of their accessible name :: .justify-between > .no-print.gap-2.flex-wrap > .w-9.hover\\:-translate-y-0\\.5[title=\"LinkedIn\"]",
+    +   "/en/issues/volume-01-issue-03/read [serious] color-contrast: 57 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/en/search?q=energy [serious] color-contrast: 48 element(s) - Elements must meet minimum color contrast ratio thresholds :: .text-\\[11px\\]",
+    +   "/admin/login [serious] color-contrast: 1 element(s) - Elements must meet minimum color contrast ratio thresholds :: button",
+    + ]
+
+      30 |     }
+      31 |     console.log(`\n--- ${w}px ---\n` + (report.join("\n") || "no violations"));
+    > 32 |     expect(report, report.join("\n")).toEqual([]);
+         |                                       ^
+      33 |   });
+      34 | }
+      35 |
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\a11y.spec.ts:32:39
+
+    Error Context: test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-axe-WCAG-2-1-AA-no-sideways-scroll-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/32] [chromium] › tests\e2e\admin.spec.ts:11:1 › editor saves a draft; malicious HTML is stripped; a forged 'publish' stays a draft
+  4) [chromium] › tests\e2e\admin.spec.ts:11:1 › editor saves a draft; malicious HTML is stripped; a forged 'publish' stays a draft 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('select[name="issueId"]')
+
+
+      12 |   await login(page, EDITOR);
+      13 |   await page.goto("/admin/articles/new");
+    > 14 |   await page.selectOption('select[name="issueId"]', { index: 1 });
+         |              ^
+      15 |   await page.fill('input[name="titleBn"]', "AUDIT-TEST draft");
+      16 |   // Tamper with the submitted form the way an attacker would: raw HTML body and a forged status field.
+      17 |   await page.evaluate((nasty) => {
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\admin.spec.ts:14:14
+
+    Error Context: test-results\admin-editor-saves-a-draft-4ac07-orged-publish-stays-a-draft-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-editor-saves-a-draft-4ac07-orged-publish-stays-a-draft-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-editor-saves-a-draft-4ac07-orged-publish-stays-a-draft-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/32] [chromium] › tests\e2e\admin.spec.ts:36:1 › stored article HTML is clean and still a draft
+[6/32] [chromium] › tests\e2e\admin.spec.ts:45:1 › admin publishes the article, then deletes it
+[7/32] [chromium] › tests\e2e\admin.spec.ts:60:1 › admin actions are recorded in the audit log
+[8/32] [chromium] › tests\e2e\admin.spec.ts:68:1 › new passwords must be at least 12 characters
+[9/32] [chromium] › tests\e2e\public.spec.ts:19:1 › root redirects to Bangla home
+[10/32] [chromium] › tests\e2e\public.spec.ts:26:3 › bn: home -> issue -> article -> reader
+[11/32] [chromium] › tests\e2e\public.spec.ts:26:3 › en: home -> issue -> article -> reader
+[12/32] [chromium] › tests\e2e\public.spec.ts:43:1 › language switch goes to the other language
+[13/32] [chromium] › tests\e2e\public.spec.ts:49:1 › search returns results and handles odd input safely
+[14/32] [chromium] › tests\e2e\public.spec.ts:59:1 › unknown pages return 404
+[15/32] [chromium] › tests\e2e\public.spec.ts:65:1 › feeds, sitemap and robots are valid
+[16/32] [chromium] › tests\e2e\public.spec.ts:73:1 › share image renders for an article
+[17/32] [chromium] › tests\e2e\public.spec.ts:81:1 › Bangla page of an English-only article marks the text as English
+  5) [chromium] › tests\e2e\public.spec.ts:81:1 › Bangla page of an English-only article marks the text as English 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.article-body[lang="en"]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.article-body[lang="en"]') with timeout 5000ms
+      - waiting for locator('.article-body[lang="en"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      84 |   await page.goto(href!.replace(/^\/en/, "/bn"));
+      85 |   await page.getByRole("tab").first().click().catch(() => {});
+    > 86 |   await expect(page.locator('.article-body[lang="en"]')).toHaveCount(1);
+         |                                                          ^
+      87 |   await expect(page.getByTestId("english-only-note")).toBeVisible();
+      88 | });
+      89 |
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\public.spec.ts:86:58
+
+    Error Context: test-results\public-Bangla-page-of-an-E-d52ff-e-marks-the-text-as-English-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-Bangla-page-of-an-E-d52ff-e-marks-the-text-as-English-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\public-Bangla-page-of-an-E-d52ff-e-marks-the-text-as-English-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[18/32] [chromium] › tests\e2e\public.spec.ts:90:1 › subscribe form shows consent text and works
+  6) [chromium] › tests\e2e\public.spec.ts:90:1 › subscribe form shows consent text and works ──────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('subscribe-consent')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('subscribe-consent') with timeout 5000ms
+      - waiting for getByTestId('subscribe-consent')
+
+
+      91 |   await page.setExtraHTTPHeaders({ "x-real-ip": `10.9.${Date.now() % 250}.1` });
+      92 |   await page.goto("/en");
+    > 93 |   await expect(page.getByTestId("subscribe-consent")).toBeVisible();
+         |                                                       ^
+      94 |   const form = page.locator("form:has(input[name=email])").last();
+      95 |   await form.locator("input[name=email]").fill(`audit+${Date.now()}@test.local`);
+      96 |   await form.locator("button").click();
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\public.spec.ts:93:55
+
+    Error Context: test-results\public-subscribe-form-shows-consent-text-and-works-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-subscribe-form-shows-consent-text-and-works-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\public-subscribe-form-shows-consent-text-and-works-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[19/32] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /bn
+  7) [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /bn ──────────
+
+    Error: X-Powered-By leaks the framework
+
+    expect(received).toBeUndefined()
+
+    Received: "Next.js"
+
+       9 |       const res = await request.get(path, { headers: { Range: "bytes=0-10" } });
+      10 |       const h = res.headers();
+    > 11 |       expect(h["x-powered-by"], "X-Powered-By leaks the framework").toBeUndefined();
+         |                                                                     ^
+      12 |       expect(h["x-content-type-options"]).toBe("nosniff");
+      13 |       expect(h["referrer-policy"]).toBeTruthy();
+      14 |       expect(h["content-security-policy"] || "").toContain("frame-ancestors");
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:11:69
+
+    Error Context: test-results\security-HTTP-security-headers-headers-on-bn-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-HTTP-security-headers-headers-on-bn-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-HTTP-security-headers-headers-on-bn-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/32] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /admin/login
+  8) [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /admin/login ─
+
+    Error: X-Powered-By leaks the framework
+
+    expect(received).toBeUndefined()
+
+    Received: "Next.js"
+
+       9 |       const res = await request.get(path, { headers: { Range: "bytes=0-10" } });
+      10 |       const h = res.headers();
+    > 11 |       expect(h["x-powered-by"], "X-Powered-By leaks the framework").toBeUndefined();
+         |                                                                     ^
+      12 |       expect(h["x-content-type-options"]).toBe("nosniff");
+      13 |       expect(h["referrer-policy"]).toBeTruthy();
+      14 |       expect(h["content-security-policy"] || "").toContain("frame-ancestors");
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:11:69
+
+    Error Context: test-results\security-HTTP-security-headers-headers-on-admin-login-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-HTTP-security-headers-headers-on-admin-login-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-HTTP-security-headers-headers-on-admin-login-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[21/32] [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /uploads/2026/10/c203c7c1-75cb-4b1c-abab-16424ca5118d.pdf
+  9) [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /uploads/2026/10/c203c7c1-75cb-4b1c-abab-16424ca5118d.pdf 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      11 |       expect(h["x-powered-by"], "X-Powered-By leaks the framework").toBeUndefined();
+      12 |       expect(h["x-content-type-options"]).toBe("nosniff");
+    > 13 |       expect(h["referrer-policy"]).toBeTruthy();
+         |                                    ^
+      14 |       expect(h["content-security-policy"] || "").toContain("frame-ancestors");
+      15 |       expect(h["content-security-policy"] || "").toContain("object-src 'none'");
+      16 |       expect(h["permissions-policy"]).toBeTruthy();
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:13:36
+
+    Error Context: test-results\security-HTTP-security-hea-fd2a9--4b1c-abab-16424ca5118d-pdf-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-HTTP-security-hea-fd2a9--4b1c-abab-16424ca5118d-pdf-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-HTTP-security-hea-fd2a9--4b1c-abab-16424ca5118d-pdf-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/32] [chromium] › tests\e2e\security.spec.ts:22:3 › Uploads › PDF download supports byte ranges (resumable, low memory)
+  10) [chromium] › tests\e2e\security.spec.ts:22:3 › Uploads › PDF download supports byte ranges (resumable, low memory) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 206
+    Received: 200
+
+      22 |   test("PDF download supports byte ranges (resumable, low memory)", async ({ request }) => {
+      23 |     const res = await request.get(PDF, { headers: { Range: "bytes=0-99" } });
+    > 24 |     expect(res.status()).toBe(206);
+         |                          ^
+      25 |     expect((await res.body()).length).toBe(100);
+      26 |     expect(res.headers()["content-range"]).toMatch(/^bytes 0-99\/\d+$/);
+      27 |   });
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:24:26
+
+    Error Context: test-results\security-Uploads-PDF-downl-14a4c-anges-resumable-low-memory--chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Uploads-PDF-downl-14a4c-anges-resumable-low-memory--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Uploads-PDF-downl-14a4c-anges-resumable-low-memory--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[23/32] [chromium] › tests\e2e\security.spec.ts:28:3 › Uploads › path traversal is blocked
+[24/32] [chromium] › tests\e2e\security.spec.ts:33:3 › Uploads › upload API refuses anonymous users
+[25/32] [chromium] › tests\e2e\security.spec.ts:37:3 › Uploads › HTML disguised as an image is rejected
+  11) [chromium] › tests\e2e\security.spec.ts:37:3 › Uploads › HTML disguised as an image is rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+      38 |     await login(page, EDITOR);
+      39 |     const res = await page.request.post("/api/admin/upload", { multipart: { file: { name: "x.png", mimeType: "image/png", buffer: Buffer.from("<html><script>alert(1)</script></html>") } } });
+    > 40 |     expect(res.status()).toBe(400);
+         |                          ^
+      41 |     const svg = await page.request.post("/api/admin/upload", { multipart: { file: { name: "x.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg onload=alert(1)>") } } });
+      42 |     expect(svg.status()).toBe(400);
+      43 |   });
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:40:26
+
+    Error Context: test-results\security-Uploads-HTML-disguised-as-an-image-is-rejected-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Uploads-HTML-disguised-as-an-image-is-rejected-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Uploads-HTML-disguised-as-an-image-is-rejected-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/32] [chromium] › tests\e2e\security.spec.ts:47:3 › Authentication › login lockout cannot be bypassed by changing X-Forwarded-For
+  12) [chromium] › tests\e2e\security.spec.ts:47:3 › Authentication › login lockout cannot be bypassed by changing X-Forwarded-For 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /Too many/i
+    Received string:  "Wrong email or password."
+
+      55 |     await page.setExtraHTTPHeaders({ "x-forwarded-for": "198.51.100.77" });
+      56 |     const msg = await tryLogin(page, email, "wrong-password");
+    > 57 |     expect(msg).toMatch(/Too many/i);
+         |                 ^
+      58 |     await ctx.close();
+      59 |   });
+      60 |
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:57:17
+
+    Error Context: test-results\security-Authentication-lo-69530-by-changing-X-Forwarded-For-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Authentication-lo-69530-by-changing-X-Forwarded-For-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Authentication-lo-69530-by-changing-X-Forwarded-For-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[27/32] [chromium] › tests\e2e\security.spec.ts:61:3 › Authentication › a stolen session cookie stops working after logout
+  13) [chromium] › tests\e2e\security.spec.ts:61:3 › Authentication › a stolen session cookie stops working after logout 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      64 |     await login(page, EDITOR);
+      65 |     const cookie = (await ctx.cookies()).find((c) => c.name === "beprc_session");
+    > 66 |     expect(cookie).toBeTruthy();
+         |                    ^
+      67 |     await page.goto("/admin");
+      68 |     await page.getByRole("button", { name: /log ?out|sign out/i }).click();
+      69 |     await expect(page).toHaveURL(/\/admin\/login/);
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:66:20
+
+    Error Context: test-results\security-Authentication-a--fd1af--stops-working-after-logout-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Authentication-a--fd1af--stops-working-after-logout-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Authentication-a--fd1af--stops-working-after-logout-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[28/32] [chromium] › tests\e2e\security.spec.ts:76:3 › Authentication › login does not redirect to other sites
+[29/32] [chromium] › tests\e2e\security.spec.ts:88:3 › Authorization › anonymous users cannot reach admin pages or data
+[30/32] [chromium] › tests\e2e\security.spec.ts:95:3 › Authorization › preview=1 does not reveal drafts to anonymous users
+[31/32] [chromium] › tests\e2e\security.spec.ts:100:3 › Authorization › editor cannot export subscribers or open admin-only pages
+  14) [chromium] › tests\e2e\security.spec.ts:100:3 › Authorization › editor cannot export subscribers or open admin-only pages 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      100 |   test("editor cannot export subscribers or open admin-only pages", async ({ page }) => {
+      101 |     await login(page, EDITOR);
+    > 102 |     expect((await page.request.get("/api/admin/subscribers")).status()).toBe(403);
+          |                                                                         ^
+      103 |     await page.goto("/admin/users");
+      104 |     await expect(page).toHaveURL(/denied=1/);
+      105 |   });
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:102:73
+
+    Error Context: test-results\security-Authorization-edi-2ad9a-rs-or-open-admin-only-pages-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Authorization-edi-2ad9a-rs-or-open-admin-only-pages-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Authorization-edi-2ad9a-rs-or-open-admin-only-pages-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[32/32] [chromium] › tests\e2e\security.spec.ts:106:3 › Authorization › editor cannot reorder a published article
+  15) [chromium] › tests\e2e\security.spec.ts:106:3 › Authorization › editor cannot reorder a published article 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('a[href^="/admin/issues/"]').filter({ hasNotText: /new/i }).first()
+
+
+      108 |     await page.goto("/admin/issues");
+      109 |     const link = page.locator('a[href^="/admin/issues/"]').filter({ hasNotText: /new/i }).first();
+    > 110 |     await link.click();
+          |                ^
+      111 |     const moveForms = page.locator('form:has(button[title="Move down"])');
+      112 |     // the move buttons must not be offered to an editor for published items
+      113 |     const enabled = await moveForms.locator('button[title="Move down"]:not([disabled])').count();
+        at D:\Beprc_Ali\E-Magazine\tests\e2e\security.spec.ts:110:16
+
+    Error Context: test-results\security-Authorization-edi-f8944-reorder-a-published-article-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\security-Authorization-edi-f8944-reorder-a-published-article-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\security-Authorization-edi-f8944-reorder-a-published-article-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  15 failed
+    [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 360px ───────
+    [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 768px ───────
+    [chromium] › tests\e2e\a11y.spec.ts:19:3 › axe WCAG 2.1 AA + no sideways scroll at 1280px ──────
+    [chromium] › tests\e2e\admin.spec.ts:11:1 › editor saves a draft; malicious HTML is stripped; a forged 'publish' stays a draft 
+    [chromium] › tests\e2e\public.spec.ts:81:1 › Bangla page of an English-only article marks the text as English 
+    [chromium] › tests\e2e\public.spec.ts:90:1 › subscribe form shows consent text and works ───────
+    [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /bn ───────────
+    [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /admin/login ──
+    [chromium] › tests\e2e\security.spec.ts:8:5 › HTTP security headers › headers on /uploads/2026/10/c203c7c1-75cb-4b1c-abab-16424ca5118d.pdf 
+    [chromium] › tests\e2e\security.spec.ts:22:3 › Uploads › PDF download supports byte ranges (resumable, low memory) 
+    [chromium] › tests\e2e\security.spec.ts:37:3 › Uploads › HTML disguised as an image is rejected 
+    [chromium] › tests\e2e\security.spec.ts:47:3 › Authentication › login lockout cannot be bypassed by changing X-Forwarded-For 
+    [chromium] › tests\e2e\security.spec.ts:61:3 › Authentication › a stolen session cookie stops working after logout 
+    [chromium] › tests\e2e\security.spec.ts:100:3 › Authorization › editor cannot export subscribers or open admin-only pages 
+    [chromium] › tests\e2e\security.spec.ts:106:3 › Authorization › editor cannot reorder a published article 
+  4 did not run
+  13 passed (3.5m)

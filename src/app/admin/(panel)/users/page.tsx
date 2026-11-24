@@ -16,7 +16,7 @@ export default async function UsersPage({ searchParams }: Props) {
       <h1 className="text-2xl font-bold">Users</h1>
       {saved && <Notice>Saved.</Notice>}
       {error === "self" && <Notice kind="error">You can’t change your own role or disable yourself.</Notice>}
-      {error === "password" && <Notice kind="error">Password must be at least 8 characters.</Notice>}
+      {error === "password" && <Notice kind="error">Password must be at least 12 characters.</Notice>}
 
       <Card title="Add a user">
         <CreateUserForm />
@@ -50,7 +50,7 @@ export default async function UsersPage({ searchParams }: Props) {
                   <form action={updateUserAction} className="flex items-center gap-1">
                     <input type="hidden" name="id" value={u.id} />
                     <input type="hidden" name="op" value="password" />
-                    <input name="password" placeholder="New password" minLength={8} required className={`${inputCls} mt-0 w-36 py-1`} />
+                    <input name="password" placeholder="New password" minLength={12} required className={`${inputCls} mt-0 w-36 py-1`} />
                     <button className="rounded-md border px-2 py-1 hover:border-[#00A63E]">Reset</button>
                   </form>
                   <form action={updateUserAction}>

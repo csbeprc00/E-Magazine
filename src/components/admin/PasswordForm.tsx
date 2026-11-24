@@ -11,8 +11,8 @@ export default function PasswordForm() {
       {state?.error && <Notice kind="error">{state.error}</Notice>}
       {state?.ok && <Notice>{state.ok}</Notice>}
       <Field label="Current password"><input name="current" type="password" required autoComplete="current-password" className={inputCls} /></Field>
-      <Field label="New password" hint="At least 8 characters"><input name="password" type="password" minLength={8} required autoComplete="new-password" className={inputCls} /></Field>
-      <Field label="Repeat new password"><input name="confirm" type="password" minLength={8} required autoComplete="new-password" className={inputCls} /></Field>
+      <Field label="New password" hint="At least 12 characters"><input name="password" type="password" minLength={12} required autoComplete="new-password" className={inputCls} /></Field>
+      <Field label="Repeat new password"><input name="confirm" type="password" minLength={12} required autoComplete="new-password" className={inputCls} /></Field>
       <button disabled={pending} className={btnPrimary}>{pending ? "Saving…" : "Change password"}</button>
     </form>
   );

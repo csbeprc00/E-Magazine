@@ -89,6 +89,10 @@ async function main() {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (!existing) {
     const password = process.env.ADMIN_PASSWORD || "ChangeMe@123";
+    // never create a production admin with the example password from the README / .env.example
+    if (process.env.NODE_ENV === "production" && (password === "ChangeMe@123" || password.length < 12)) {
+      throw new Error("Set ADMIN_PASSWORD in .env to a unique password of at least 12 characters before seeding the live server.");
+    }
     await prisma.user.create({
       data: {
         email,

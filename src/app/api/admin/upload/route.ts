@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { saveUpload } from "@/lib/storage";
+import { audit } from "@/lib/audit-log";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,7 @@ export async function POST(req: Request) {
   }
   try {
     const saved = await saveUpload(file);
+    await audit(user, "upload", saved.url, `${file.name} (${file.size} bytes)`);
     return NextResponse.json(saved);
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 400 });

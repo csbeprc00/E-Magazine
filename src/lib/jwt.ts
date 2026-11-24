@@ -4,7 +4,8 @@ import { SignJWT, jwtVerify } from "jose";
 export const SESSION_COOKIE = "beprc_session";
 export const SESSION_HOURS = 8;
 
-export type SessionPayload = { uid: number; role: "ADMIN" | "EDITOR" };
+/** sv = the user's session version; when it changes in the database, older tokens stop working. */
+export type SessionPayload = { uid: number; role: "ADMIN" | "EDITOR"; sv: number };
 
 function secretKey() {
   const secret = process.env.AUTH_SECRET;
@@ -25,10 +26,10 @@ export async function signSession(payload: SessionPayload) {
 export async function verifySession(token: string | undefined): Promise<SessionPayload | null> {
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secretKey());
+    const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
     if (typeof payload.uid !== "number") return null;
     const role = payload.role === "ADMIN" ? "ADMIN" : "EDITOR";
-    return { uid: payload.uid, role };
+    return { uid: payload.uid, role, sv: typeof payload.sv === "number" ? payload.sv : -1 };
   } catch {
     return null;
   }

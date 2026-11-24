@@ -13,7 +13,7 @@ export default function CreateUserForm() {
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Name"><input name="name" required className={inputCls} /></Field>
         <Field label="Email"><input name="email" type="email" required className={inputCls} /></Field>
-        <Field label="Password" hint="At least 8 characters"><input name="password" type="text" minLength={8} required className={inputCls} /></Field>
+        <Field label="Password" hint="At least 12 characters"><input name="password" type="text" minLength={12} required className={inputCls} /></Field>
         <Field label="Role">
           <select name="role" defaultValue="EDITOR" className={inputCls}>
             <option value="EDITOR">Editor — writes drafts</option>

@@ -5,6 +5,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { cleanHtml } from "@/lib/sanitize";
 import { UPLOAD_ROOT } from "@/lib/storage";
+import { safeFetchBytes } from "@/lib/safe-fetch";
 import { pageImageUrl, shareImageUrl, slugify } from "@/lib/utils";
 import { analyzeNewsletter, loadPdf, renderPageJpeg } from "./split";
 import { bnDigits, type IssueMeta } from "./meta";
@@ -52,9 +53,12 @@ async function getPdfBytes(url: string, issueId: number): Promise<Uint8Array> {
     const downloadUrl = drive
       ? `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`
       : url;
-    const res = await fetch(downloadUrl, { redirect: "follow" });
-    if (!res.ok) throw new Error(`Could not download the PDF (HTTP ${res.status}). For Google Drive, share the file as “Anyone with the link”.`);
-    data = new Uint8Array(await res.arrayBuffer());
+    try {
+      // https only, no internal addresses, at most 100 MB and 3 minutes
+      data = await safeFetchBytes(downloadUrl, { maxBytes: 100 * 1024 * 1024, timeoutMs: 180_000 });
+    } catch (e) {
+      throw new Error(`Could not download the PDF: ${(e as Error).message} For Google Drive, share the file as “Anyone with the link”.`);
+    }
     // keep a copy so the page images can be made again without downloading
     const dir = pageImageDir(issueId);
     await mkdir(dir, { recursive: true });

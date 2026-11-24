@@ -6,6 +6,7 @@ import LangSwitch from "@/components/LangSwitch";
 import BackToTop from "@/components/BackToTop";
 import { DEFAULT_LOGO, getSettings, safeColor } from "@/lib/settings";
 import { isLang, pick, t, type Lang } from "@/lib/i18n";
+import { ensureContrast } from "@/lib/contrast";
 
 // Pages read from the database on every request, so new content shows immediately.
 export const dynamic = "force-dynamic";
@@ -41,10 +42,14 @@ export default async function PublicLayout({ children, params }: Props) {
   const s = await getSettings();
   const d = t(lang);
 
+  // Theme colours from Settings, darkened where needed so white text on them (and them as text on
+  // the light backgrounds) meets WCAG 2.1 AA contrast. The hue the admin chose is kept.
+  const brand = ensureContrast(safeColor(s.colorPrimary, "#00A63E"), ["#ffffff", "#eef8f1"], 4.6);
+  const brandDark = ensureContrast(safeColor(s.colorPrimaryDark, "#008532"), ["#ffffff", "#eef8f1", "#f6f7f7"], 5.6);
   const themeVars = {
-    "--brand": safeColor(s.colorPrimary, "#00A63E"),
-    "--brand-dark": safeColor(s.colorPrimaryDark, "#008532"),
-    "--accent": safeColor(s.colorAccent, "#ED3131"),
+    "--brand": brand,
+    "--brand-dark": brandDark,
+    "--accent": ensureContrast(safeColor(s.colorAccent, "#ED3131"), ["#ffffff"], 4.6),
   } as React.CSSProperties;
 
   const socials = [
@@ -66,7 +71,7 @@ export default async function PublicLayout({ children, params }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logo} alt="BEPRC" className="h-12 w-12 shrink-0 rounded-full bg-white object-contain p-1 sm:h-16 sm:w-16" />
             <span className="min-w-0">
-              <span className="block text-[11px] font-medium leading-snug text-white/85 sm:text-sm">{pick(lang, s.orgNameBn, s.orgNameEn)}</span>
+              <span className="block text-[11px] font-medium leading-snug text-white sm:text-sm">{pick(lang, s.orgNameBn, s.orgNameEn)}</span>
               <span className="block text-base font-bold leading-snug sm:text-2xl">{pick(lang, s.siteTitleBn, s.siteTitleEn)}</span>
             </span>
           </Link>

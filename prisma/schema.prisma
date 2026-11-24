@@ -11,16 +11,21 @@ datasource db {
 
 // Admin panel users. role: "ADMIN" | "EDITOR"
 model User {
-  id           Int       @id @default(autoincrement())
-  name         String
-  email        String    @unique
-  passwordHash String
-  role         String    @default("EDITOR")
-  active       Boolean   @default(true)
-  lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  articles     Article[]
+  id             Int       @id @default(autoincrement())
+  name           String
+  email          String    @unique
+  passwordHash   String
+  role           String    @default("EDITOR")
+  active         Boolean   @default(true)
+  lastLoginAt    DateTime?
+  // login protection: consecutive wrong passwords and the time until which the account is locked
+  failedLogins   Int       @default(0)
+  lockedUntil    DateTime?
+  // bumped on logout, password change, role change or disable; older session cookies stop working
+  sessionVersion Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  articles       Article[]
 }
 
 // Site-wide settings stored as key/value (site title, colors, footer, links …)
@@ -31,31 +36,31 @@ model Setting {
 
 // One newsletter version / issue (V1, V2, V3 …). status: "DRAFT" | "PUBLISHED"
 model Issue {
-  id          Int       @id @default(autoincrement())
-  slug        String    @unique @db.VarChar(150)
-  volume      Int       @default(1)
-  number      Int
-  titleBn     String    @db.VarChar(255)
-  titleEn     String    @db.VarChar(255)
-  periodBn    String    @db.VarChar(150)
-  periodEn    String    @db.VarChar(150)
-  summaryBn   String?   @db.Text
-  summaryEn   String?   @db.Text
-  editorialBn String?   @db.Text
-  editorialEn String?   @db.Text
-  coverImage  String?   @db.VarChar(500)
-  pdfUrl      String?   @db.VarChar(500)
-  pageCount   Int?
-  status      String    @default("DRAFT")
-  publishedAt DateTime?
+  id            Int       @id @default(autoincrement())
+  slug          String    @unique @db.VarChar(150)
+  volume        Int       @default(1)
+  number        Int
+  titleBn       String    @db.VarChar(255)
+  titleEn       String    @db.VarChar(255)
+  periodBn      String    @db.VarChar(150)
+  periodEn      String    @db.VarChar(150)
+  summaryBn     String?   @db.Text
+  summaryEn     String?   @db.Text
+  editorialBn   String?   @db.Text
+  editorialEn   String?   @db.Text
+  coverImage    String?   @db.VarChar(500)
+  pdfUrl        String?   @db.VarChar(500)
+  pageCount     Int?
+  status        String    @default("DRAFT")
+  publishedAt   DateTime?
   // automatic splitting of the PDF into items and page images
   splitStatus   String?   @db.VarChar(20)
   splitMessage  String?   @db.Text
   splitAt       DateTime?
   pagesRendered Int       @default(0)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  articles    Article[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  articles      Article[]
 
   @@index([status, publishedAt])
 }
@@ -101,4 +106,20 @@ model Subscriber {
   name      String?  @db.VarChar(150)
   lang      String   @default("bn") @db.VarChar(5)
   createdAt DateTime @default(now())
+}
+
+// Who did what in the admin panel (logins, publishing, deletions, settings, users). Never edited, only added to.
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  userId    Int?
+  userEmail String?  @db.VarChar(191)
+  action    String   @db.VarChar(60)
+  target    String?  @db.VarChar(191)
+  detail    String?  @db.Text
+  ip        String?  @db.VarChar(64)
+
+  @@index([createdAt])
+  @@index([action])
+  @@index([userId])
 }

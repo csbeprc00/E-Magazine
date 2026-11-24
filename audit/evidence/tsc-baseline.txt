@@ -1,0 +1,10 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run tsc --noEmit -p .
+src/app/[lang]/issues/[slug]/[article]/page.tsx(36,72): error TS18047: 'a.titleEn' is possibly 'null'.
+src/app/[lang]/issues/[slug]/[article]/page.tsx(37,67): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/app/[lang]/issues/[slug]/page.tsx(163,30): error TS2345: Argument of type 'string | null | undefined' is not assignable to parameter of type 'string | null'.
+  Type 'undefined' is not assignable to type 'string | null'.
+src/app/sitemap.ts(29,74): error TS18047: 'a.titleEn' is possibly 'null'.
+src/app/sitemap.ts(30,68): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.

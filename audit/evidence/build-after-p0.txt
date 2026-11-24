@@ -1,0 +1,79 @@
+npm notice run beprc-newsletter@1.0.0 npx
+npm notice run next build
+   ▲ Next.js 15.5.29
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 1200ms
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (CompressionStream at line: 31) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_encrypt.js
+./node_modules/jose/dist/webapi/jwt/encrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+./node_modules/jose/dist/webapi/lib/deflate.js
+A Node.js API is used (DecompressionStream at line: 34) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/jose/dist/webapi/lib/deflate.js
+./node_modules/jose/dist/webapi/lib/jwe_encrypt.js
+./node_modules/jose/dist/webapi/jwt/encrypt.js
+./node_modules/jose/dist/webapi/index.js
+./src/lib/jwt.ts
+
+ ✓ Compiled successfully in 10.4s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                       Size  First Load JS
+┌ ƒ /_not-found                                  148 B         103 kB
+├ ƒ /[lang]                                    1.05 kB         107 kB
+├ ƒ /[lang]/feed.xml                             148 B         103 kB
+├ ƒ /[lang]/issues/[slug]                      1.14 kB         107 kB
+├ ƒ /[lang]/issues/[slug]/[article]            1.81 kB         108 kB
+├ ƒ /[lang]/issues/[slug]/[article]/share.jpg    148 B         103 kB
+├ ƒ /[lang]/issues/[slug]/read                   172 B         106 kB
+├ ƒ /[lang]/search                               172 B         106 kB
+├ ƒ /admin                                       172 B         106 kB
+├ ƒ /admin/account                             1.28 kB         104 kB
+├ ƒ /admin/articles/[id]                        110 kB         216 kB
+├ ƒ /admin/articles/new                          148 B         103 kB
+├ ƒ /admin/issues                                172 B         106 kB
+├ ƒ /admin/issues/[id]                           410 B         111 kB
+├ ƒ /admin/issues/new                          1.02 kB         111 kB
+├ ƒ /admin/login                                 868 B         104 kB
+├ ƒ /admin/settings                            3.26 kB         106 kB
+├ ƒ /admin/subscribers                           148 B         103 kB
+├ ƒ /admin/users                               1.35 kB         104 kB
+├ ƒ /api/admin/subscribers                       148 B         103 kB
+├ ƒ /api/admin/upload                            148 B         103 kB
+├ ƒ /robots.txt                                  148 B         103 kB
+├ ƒ /sitemap.xml                                 148 B         103 kB
+└ ƒ /uploads/[...path]                           148 B         103 kB
++ First Load JS shared by all                   103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js             46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js        54.2 kB
+  └ other shared chunks (total)                1.99 kB
+
+
+ƒ Middleware                                   39.3 kB
+
+ƒ  (Dynamic)  server-rendered on demand
+

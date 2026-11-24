@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { audit } from "@/lib/audit-log";
 
 export const runtime = "nodejs";
 
@@ -9,6 +10,7 @@ export async function GET() {
   if (!user || user.role !== "ADMIN") return new Response("Forbidden", { status: 403 });
 
   const rows = await prisma.subscriber.findMany({ orderBy: { createdAt: "asc" } });
+  await audit(user, "subscriber.export", null, `${rows.length} row(s)`);
   const cell = (v: string) => {
     const safe = /^[=+\-@]/.test(v) ? `'${v}` : v; // stop Excel treating text as a formula
     return `"${safe.replace(/"/g, '""')}"`;

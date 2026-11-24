@@ -3,6 +3,7 @@
 // author(s) and the issue name, so the preview tells people what the article is even before they open it.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { safeFetchBytes } from "./safe-fetch";
 import { GlobalFonts, createCanvas, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 
 export const CARD_W = 1200;
@@ -274,9 +275,7 @@ export async function loadPicture(url: string | null | undefined, uploadRoot: st
   if (!url) return null;
   try {
     if (/^https?:\/\//i.test(url)) {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-      if (!res.ok) return null;
-      return Buffer.from(await res.arrayBuffer());
+      return Buffer.from(await safeFetchBytes(url, { maxBytes: 10 * 1024 * 1024, timeoutMs: 8000 }));
     }
     const clean = decodeURIComponent(url.split(/[?#]/)[0]);
     if (clean.startsWith("/uploads/")) {

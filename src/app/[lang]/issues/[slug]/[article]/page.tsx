@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
 import ArticleTools from "@/components/ArticleTools";
@@ -14,6 +15,8 @@ import { authorNames, itemShareText, parseAuthors } from "@/lib/share";
 import { pageImageUrl, pageRange, readingMinutes, shareImageUrl, siteUrl, stripHtml } from "@/lib/utils";
 
 type Params = Promise<{ lang: string; slug: string; article: string }>;
+
+const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|curl|wget|python|headless|lighthouse|k6\/|axios|node-fetch|undici/i;
 type SP = Promise<{ preview?: string }>;
 
 type Found = NonNullable<Awaited<ReturnType<typeof getPublishedArticle>>>;
@@ -122,12 +125,17 @@ export default async function ArticlePage({ params, searchParams }: { params: Pa
   const s = await getSettings();
   const q = preview ? "?preview=1" : "";
 
-  // simple view counter (does not block the page; previews are not counted)
-  if (!preview) prisma.article.update({ where: { id: a.id }, data: { views: { increment: 1 } } }).catch(() => {});
+  // simple view counter (does not block the page; previews, search-engine bots and link-preview fetchers are not counted)
+  const ua = (await headers()).get("user-agent") || "";
+  if (!preview && ua && !BOT_UA.test(ua)) prisma.article.update({ where: { id: a.id }, data: { views: { increment: 1 } } }).catch(() => {});
 
   const title = pick(lang, a.titleBn, a.titleEn);
   const authors = parseAuthors(pick(lang, a.authorBn, a.authorEn));
   const body = pick(lang, a.bodyBn, a.bodyEn);
+  // Bangla page of an article that only exists in English: say so, and mark the text as English
+  // so screen readers pronounce it correctly (WCAG 3.1.2).
+  const englishOnly = lang === "bn" && !a.bodyBn?.trim() && Boolean(a.bodyEn?.trim());
+  const titleLang = lang === "bn" && !/[ঀ-৿]/.test(title) ? "en" : undefined;
   // original newsletter pages of this item (only once the page images are made)
   const pages = pageRange(a.pageStart, a.pageEnd).filter((p) => p <= issue.pagesRendered);
   const url = siteUrl(`/${lang}/issues/${issue.slug}/${a.slug}`);
@@ -214,7 +222,12 @@ export default async function ArticlePage({ params, searchParams }: { params: Pa
           )}
           <Link href={`/${lang}/issues/${issue.slug}${q}`} className="btn btn-light btn-sm">📘 {issueTitle}</Link>
         </div>
-        <h1 className="text-2xl font-bold leading-tight text-ink sm:text-4xl">{title}</h1>
+        <h1 lang={titleLang} className="text-2xl font-bold leading-tight text-ink sm:text-4xl">{title}</h1>
+        {englishOnly && (
+          <p data-testid="english-only-note" className="rounded-md border border-line bg-white px-3 py-2 text-sm text-muted">
+            ℹ এই লেখাটি শুধু ইংরেজিতে প্রকাশিত হয়েছে। <span lang="en">(This article is available in English only.)</span>
+          </p>
+        )}
 
         {authors.length > 0 && (
           <div className="flex flex-wrap gap-3">
@@ -258,7 +271,7 @@ export default async function ArticlePage({ params, searchParams }: { params: Pa
           textLabel={d.readArticle}
           pagesLabel={d.originalPages}
           pages={pagesView}
-          text={body ? <div className="article-body rounded-b-lg rounded-tr-lg bg-white p-4 sm:p-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
+          text={body ? <div lang={englishOnly ? "en" : undefined} className="article-body rounded-b-lg rounded-tr-lg bg-white p-4 sm:p-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
         />
         {!body && !pages.length && <p className="rounded-lg bg-white p-6 text-muted">{d.pagesPreparing}</p>}
       </div>

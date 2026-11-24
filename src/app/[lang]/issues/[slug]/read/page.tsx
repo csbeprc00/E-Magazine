@@ -60,7 +60,7 @@ export default async function ReaderPage({ params, searchParams }: { params: Par
       </div>
 
       {pages.length ? (
-        <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
             <div className="rounded-lg border border-line bg-white p-3">
               <div className="mb-2 font-bold text-brand-dark">{d.contents}</div>

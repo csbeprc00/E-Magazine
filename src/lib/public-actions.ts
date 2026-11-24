@@ -2,21 +2,20 @@
 
 import { headers } from "next/headers";
 import { prisma } from "./db";
+import { clientIp } from "./client-ip";
+import { RateLimiter } from "./rate-limit";
 
 export type SubscribeState = { ok?: boolean; error?: "invalid" | "busy" } | undefined;
 
-const recent = new Map<string, number[]>();
+// At most 10 sign-ups per address per hour (memory-capped, see RateLimiter).
+const limiter = new RateLimiter(10, 60 * 60 * 1000);
 
 /** Public newsletter sign-up. Stores the email; admins export the list from the admin panel. */
 export async function subscribeAction(_: SubscribeState, fd: FormData): Promise<SubscribeState> {
   // Hidden field that people never fill in; bots usually do.
   if (String(fd.get("website") || "")) return { ok: true };
 
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  const now = Date.now();
-  const hits = (recent.get(ip) || []).filter((t) => now - t < 60 * 60 * 1000);
-  if (hits.length >= 10) return { error: "busy" };
-  recent.set(ip, [...hits, now]);
+  if (!limiter.hit(clientIp(await headers()))) return { error: "busy" };
 
   const email = String(fd.get("email") || "").trim().toLowerCase().slice(0, 191);
   const name = String(fd.get("name") || "").trim().slice(0, 150) || null;
