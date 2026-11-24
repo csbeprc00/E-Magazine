@@ -116,7 +116,7 @@ export default async function IssueView({ lang, slug, q: rawQuery = "", cat: raw
         </div>
       </section>
 
-      {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} wide />}
+      {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} wide maxHeight="max-h-[18rem]" hint={d.scrollMore} />}
 
       <section id="items" className="scroll-mt-6">
         <div className="mb-4 flex flex-col gap-3 border-b-2 border-brand pb-3 sm:flex-row sm:items-end sm:justify-between">

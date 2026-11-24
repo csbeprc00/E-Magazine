@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categoryLabel } from "@/lib/categories";
 import { num, pick, t, type Lang } from "@/lib/i18n";
 import { parseAuthors } from "@/lib/share";
+import ScrollPanel from "./ScrollPanel";
 
 export type ContentsItem = {
   slug: string;
@@ -17,18 +18,23 @@ export type ContentsItem = {
 /**
  * The issue's table of contents (সূচিপত্র), like the contents page of the printed newsletter:
  * every item with its page number, section and writers.
+ * With `maxHeight` (a Tailwind class) the list scrolls inside the box instead of growing the page.
  */
-export default function IssueContents({ lang, issueSlug, items }: { lang: Lang; issueSlug: string; items: ContentsItem[] }) {
+export default function IssueContents({ lang, issueSlug, items, maxHeight }: { lang: Lang; issueSlug: string; items: ContentsItem[]; maxHeight?: string }) {
   const d = t(lang);
   if (!items.length) return null;
+  const wrap = (list: React.ReactNode) =>
+    maxHeight ? <ScrollPanel label={d.contents} maxHeight={maxHeight}>{list}</ScrollPanel> : list;
   return (
     <section aria-labelledby="toc-heading" className="rounded-xl border border-line bg-white p-4 shadow-sm sm:p-6">
       <h2 id="toc-heading" className="mb-1 flex items-baseline justify-between gap-3 border-b-2 border-brand pb-2">
         <span className="text-xl font-bold text-brand-dark">{d.contents}</span>
         <span className="text-sm text-muted">
           {num(lang, items.length)} {d.items}
+          {maxHeight && items.length > 5 && <span className="ml-2 hidden sm:inline">· {d.scrollMore}</span>}
         </span>
       </h2>
+      {wrap(
       <ol className="divide-y divide-line">
         {items.map((a) => {
           const authors = parseAuthors(pick(lang, a.authorBn, a.authorEn));
@@ -67,7 +73,8 @@ export default function IssueContents({ lang, issueSlug, items }: { lang: Lang; 
             </li>
           );
         })}
-      </ol>
+      </ol>,
+      )}
     </section>
   );
 }

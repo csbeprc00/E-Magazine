@@ -87,8 +87,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           </div>
           {(latestArticles.length > 0 || editorial) && (
             <div className={`grid gap-5 border-t border-line p-4 sm:p-8 ${editorial && latestArticles.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : ""}`}>
-              <IssueContents lang={lang} issueSlug={latest.slug} items={latestArticles} />
-              {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} className="lg:self-start" />}
+              <IssueContents lang={lang} issueSlug={latest.slug} items={latestArticles} maxHeight="max-h-[24rem] lg:max-h-[26rem]" />
+              {editorial && <EditorialBoard title={d.editorialBoard} text={editorial} className="lg:self-start" maxHeight="max-h-[20rem] lg:max-h-[26rem]" hint={d.scrollMore} />}
             </div>
           )}
         </section>

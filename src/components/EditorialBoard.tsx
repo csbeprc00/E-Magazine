@@ -23,15 +23,24 @@ export function parseEditorial(text: string): Group[] {
   return groups;
 }
 
-/** `wide`: groups side by side (full-width use); otherwise stacked (sidebar use). */
-export default function EditorialBoard({ title, text, className = "", wide = false }: { title: string; text: string; className?: string; wide?: boolean }) {
+import ScrollPanel from "./ScrollPanel";
+
+/**
+ * `wide`: groups side by side (full-width use); otherwise stacked (sidebar use).
+ * `maxHeight` (a Tailwind class): the list scrolls inside the box; `hint` is shown next to the title.
+ */
+export default function EditorialBoard({ title, text, className = "", wide = false, maxHeight, hint }: { title: string; text: string; className?: string; wide?: boolean; maxHeight?: string; hint?: string }) {
   const groups = parseEditorial(text);
   if (!groups.length) return null;
+  const wrap = (body: React.ReactNode) =>
+    maxHeight ? <ScrollPanel label={title} maxHeight={maxHeight}>{body}</ScrollPanel> : body;
   return (
     <section aria-labelledby="editorial-heading" className={`rounded-xl border border-line bg-white p-4 shadow-sm sm:p-6 ${className}`}>
-      <h2 id="editorial-heading" className="mb-3 border-b-2 border-brand pb-2 text-xl font-bold text-brand-dark">
-        {title}
+      <h2 id="editorial-heading" className="mb-3 flex items-baseline justify-between gap-3 border-b-2 border-brand pb-2">
+        <span className="text-xl font-bold text-brand-dark">{title}</span>
+        {maxHeight && hint && <span className="hidden text-sm font-normal text-muted sm:inline">{hint}</span>}
       </h2>
+      {wrap(
       <div className={wide ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "space-y-4"}>
         {groups.map((g, i) => (
           <div key={i}>
@@ -46,7 +55,8 @@ export default function EditorialBoard({ title, text, className = "", wide = fal
             </ul>
           </div>
         ))}
-      </div>
+      </div>,
+      )}
     </section>
   );
 }

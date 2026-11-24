@@ -231,3 +231,20 @@ body {
 .confirm-fade { animation: confirm-fade .15s ease-out }
 .confirm-pop { animation: confirm-pop .18s ease-out }
 @media (prefers-reduced-motion: reduce) { .confirm-fade, .confirm-pop { animation: none } }
+
+/* scrollable panels (contents, editorial board): always-visible, slim scrollbar */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) var(--brand-soft);
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: var(--brand-soft);
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 8px;
+}
