@@ -1,0 +1,104 @@
+// BEPRC e-Newsletter — database schema (MySQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin panel users. role: "ADMIN" | "EDITOR"
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("EDITOR")
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  articles     Article[]
+}
+
+// Site-wide settings stored as key/value (site title, colors, footer, links …)
+model Setting {
+  key   String @id @db.VarChar(100)
+  value String @db.Text
+}
+
+// One newsletter version / issue (V1, V2, V3 …). status: "DRAFT" | "PUBLISHED"
+model Issue {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique @db.VarChar(150)
+  volume      Int       @default(1)
+  number      Int
+  titleBn     String    @db.VarChar(255)
+  titleEn     String    @db.VarChar(255)
+  periodBn    String    @db.VarChar(150)
+  periodEn    String    @db.VarChar(150)
+  summaryBn   String?   @db.Text
+  summaryEn   String?   @db.Text
+  editorialBn String?   @db.Text
+  editorialEn String?   @db.Text
+  coverImage  String?   @db.VarChar(500)
+  pdfUrl      String?   @db.VarChar(500)
+  pageCount   Int?
+  status      String    @default("DRAFT")
+  publishedAt DateTime?
+  // automatic splitting of the PDF into items and page images
+  splitStatus   String?   @db.VarChar(20)
+  splitMessage  String?   @db.Text
+  splitAt       DateTime?
+  pagesRendered Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  articles    Article[]
+
+  @@index([status, publishedAt])
+}
+
+// One article / item inside an issue. status: "DRAFT" | "PUBLISHED"
+model Article {
+  id          Int       @id @default(autoincrement())
+  issueId     Int
+  issue       Issue     @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  slug        String    @db.VarChar(150)
+  titleBn     String    @db.VarChar(255)
+  titleEn     String?   @db.VarChar(255)
+  summaryBn   String?   @db.Text
+  summaryEn   String?   @db.Text
+  bodyBn      String?   @db.LongText
+  bodyEn      String?   @db.LongText
+  authorBn    String?   @db.VarChar(255)
+  authorEn    String?   @db.VarChar(255)
+  coverImage  String?   @db.VarChar(500)
+  category    String?   @db.VarChar(40)
+  section     String?   @db.VarChar(150)
+  pageStart   Int?
+  pageEnd     Int?
+  source      String    @default("manual") @db.VarChar(10)
+  sortOrder   Int       @default(0)
+  status      String    @default("DRAFT")
+  publishedAt DateTime?
+  views       Int       @default(0)
+  createdById Int?
+  createdBy   User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([issueId, slug])
+  @@index([status, publishedAt])
+  @@index([category])
+}
+
+// People who signed up on the website to hear about new issues
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(191)
+  name      String?  @db.VarChar(150)
+  lang      String   @default("bn") @db.VarChar(5)
+  createdAt DateTime @default(now())
+}

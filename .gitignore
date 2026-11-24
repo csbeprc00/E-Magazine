@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+storage
+.env
+.env.local
+*.log
+next-env.d.ts
+local-settings.env.txt
+dev-log.txt
+setup-log.txt
+update-log.txt
+*.tsbuildinfo
+/test-results
+/playwright-report
+/audit/evidence/raw
