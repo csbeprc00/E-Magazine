@@ -43,4 +43,4 @@ All six are **fixed and verified**: 17 unit tests and 38 end-to-end tests pass, 
 - No OWASP ZAP, Lighthouse, k6 or Semgrep runs (not approved for install). Scripted probes, axe and a Node load script were used instead.
 - Performance was measured on a 4-core laptop with the load generator on the same machine, not on BCC hardware.
 - HTTPS/TLS, HSTS behaviour and the Nginx configuration were not tested (no TLS locally); the Nginx file is reviewed but not executed.
-- The PDF split on a **new** PDF was not re-run end to end. Its download path changed (safe fetch). Unit tests cover the guard, but the first split of the next issue should be watched, or a test split done on staging.
+- The PDF split was **not** re-run end to end after the changes. Its new download guard **was** checked against the real Google Drive link of issue 1: it follows Drive's redirects and returns a valid PDF. Do one test split on staging before the next issue.
